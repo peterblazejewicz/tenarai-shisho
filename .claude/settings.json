@@ -1,0 +1,58 @@
+{
+  "extraKnownMarketplaces": {
+    "blazejewicz": {
+      "source": {
+        "source": "github",
+        "repo": "peterblazejewicz/blazejewicz-plugins"
+      }
+    },
+    "dotnet-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "dotnet/skills"
+      }
+    },
+    "addy-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "addyosmani/agent-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "cupid@blazejewicz": true,
+    "good-commit@blazejewicz": true,
+    "good-readme@blazejewicz": true,
+    "dotnet@dotnet-agent-skills": true,
+    "dotnet11@dotnet-agent-skills": true,
+    "dotnet-test@dotnet-agent-skills": true,
+    "agent-skills@addy-agent-skills": true,
+    "microsoft-docs@claude-plugins-official": true
+  },
+  "enabledMcpjsonServers": [
+    "microsoft-learn",
+    "avalonia-docs",
+    "context7"
+  ],
+  "permissions": {
+    "deny": [
+      "Bash(git push*)",
+      "Bash(git add -A*)",
+      "Bash(git add --all*)",
+      "Bash(git add .)",
+      "Bash(git add . *)",
+      "Bash(git commit -a*)",
+      "Bash(git commit --all*)",
+      "Bash(*--no-verify*)",
+      "PowerShell(git push*)",
+      "PowerShell(git add -A*)",
+      "PowerShell(git add --all*)",
+      "PowerShell(git add .)",
+      "PowerShell(git add . *)",
+      "PowerShell(git commit -a*)",
+      "PowerShell(git commit --all*)",
+      "PowerShell(*--no-verify*)",
+      "Read(./.git/info/leak-denylist)"
+    ]
+  }
+}

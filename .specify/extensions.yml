@@ -1,0 +1,97 @@
+installed:
+- bug
+settings:
+  auto_execute_hooks: true
+hooks:
+  after_specify:
+  - extension: project
+    command: spec-fact-check
+    enabled: true
+    optional: false
+    prompt: Fact-check the specification (mode specify)
+    description: One fact-check in a fresh context
+  after_clarify:
+  - extension: project
+    command: spec-fact-check
+    enabled: true
+    optional: false
+    prompt: Fact-check the clarified specification (mode clarify)
+    description: One fact-check in a fresh context
+  after_plan:
+  - extension: project
+    command: spec-fact-check
+    enabled: true
+    optional: false
+    prompt: Fact-check the plan (mode plan)
+    description: One fact-check in a fresh context
+  before_implement:
+  - extension: project
+    command: cupid:guard
+    enabled: true
+    optional: false
+    prompt: Load the guard against over-engineering before the first edit
+    description: Guard against over-engineering
+  after_implement:
+  - extension: project
+    command: agent-skills:code-review-and-quality
+    enabled: true
+    optional: false
+    prompt: Review the whole change (main...HEAD); mark each finding confirmed or refuted, with file and line, before acting on it
+    description: Code review
+  - extension: project
+    command: cupid:review
+    enabled: true
+    optional: false
+    prompt: Review the whole change (main...HEAD); mark each finding confirmed or refuted, with file and line, before acting on it
+    description: Review for over-engineering
+  - extension: project
+    command: good-readme:review
+    enabled: true
+    optional: true
+    prompt: Review the documents for people that this change touched?
+    description: Review of documents
+  - extension: project
+    command: good-commit:review
+    enabled: true
+    optional: true
+    prompt: Review the messages of the commits that are not pushed yet?
+    description: Review of commit messages
+  after_bug_assess:
+  - extension: project
+    command: spec-fact-check
+    enabled: true
+    optional: false
+    prompt: Fact-check the bug assessment (mode bug-assess)
+    description: One fact-check in a fresh context
+  before_bug_fix:
+  - extension: project
+    command: cupid:guard
+    enabled: true
+    optional: false
+    prompt: Load the guard against over-engineering before the first edit
+    description: Guard against over-engineering
+  after_bug_fix:
+  - extension: project
+    command: agent-skills:code-review-and-quality
+    enabled: true
+    optional: false
+    prompt: Review the bug fix, with its uncommitted changes; mark each finding confirmed or refuted, with file and line, before acting on it
+    description: Code review
+  - extension: project
+    command: cupid:review
+    enabled: true
+    optional: false
+    prompt: Review the bug fix, with its uncommitted changes; mark each finding confirmed or refuted, with file and line, before acting on it
+    description: Review for over-engineering
+  - extension: project
+    command: good-readme:review
+    enabled: true
+    optional: true
+    prompt: Review the documents for people that this change touched?
+    description: Review of documents
+  - extension: project
+    command: good-commit:review
+    enabled: true
+    optional: true
+    prompt: Review the messages of the commits that are not pushed yet?
+    description: Review of commit messages

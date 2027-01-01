@@ -20,3 +20,9 @@ SPDX-License-Identifier = "MIT"
 path = ".gitignore"
 SPDX-FileCopyrightText = "Copyright (c) .NET Foundation and Contributors"
 SPDX-License-Identifier = "MIT"
+
+# SpecKit, with our changes in .specify/extensions.yml and .specify/templates/overrides/.
+[[annotations]]
+path = [".specify/**", ".claude/skills/speckit-*/**"]
+SPDX-FileCopyrightText = "Copyright GitHub, Inc."
+SPDX-License-Identifier = "MIT"

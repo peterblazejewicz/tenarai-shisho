@@ -115,7 +115,7 @@ Antigravity cannot read a project's plugin list or add third-party marketplaces.
 [Record 9](adr/0009-official-documentation-servers.md) names the servers and their addresses.
 
 - **Claude Code** reads `.mcp.json` at the root. `enabledMcpjsonServers` in `.claude/settings.json` approves them once the folder is trusted. These entries win over a user's own entry with the same name and over duplicates from plugins.
-- **Antigravity** reads `.agents/mcp_config.json`. Only its website describes this file, so test it when it is added. If it does not work, the same file goes into `.agents/plugins/tenarai/`, next to a one-line `plugin.json`. Antigravity adds project servers to the user's global ones, so a server that is configured in both places appears twice.
+- **Antigravity** reads `.agents/mcp_config.json` and adds these servers to the user's own. Checked with CLI 1.6.7.
 
 ### SpecKit
 
@@ -207,7 +207,7 @@ A file is written as soon as its content is true, and not before. Visitors see w
 1. Apply the repository settings for "before the first push".
 2. Add `.githooks/`, `LICENSE`, `LICENSES/`, `THIRD-PARTY-NOTICES.md`, `REUSE.toml`, `.gitignore`, `.gitattributes`, `.editorconfig`, `AGENTS.md`, `docs/adr/`, a short `README.md` that says what the project is and that there is nothing to run yet, and this document. First commit, on `main`. The hooks are part of it, so that every later branch has them, and `.gitattributes` keeps their line endings as LF. Stage the four hook files with `git add --chmod=+x`, because Linux and macOS skip hooks that are not executable.
 3. Add the agent setup: `.mcp.json`, `.claude/`, `.agents/`, the SpecKit `bug` extension, the hooks and the template overrides. Check in a new session of each tool that the skills and servers are listed.
-4. Add `global.json`, the build files and the verification command. Add `CONTRIBUTING.md`, because the commands it describes now exist: setting up a clone, the hooks and the private list, the switch for Avalonia's usage data, the plugins, and the verification command.
+4. Add `global.json`, the build files and the verification command. Add `CONTRIBUTING.md`, because the commands it describes now exist: setting up a clone, the hooks and the private list, the switch for Avalonia's usage data, the plugins, the verification command, and the titles of commits and pull requests.
 5. Add `.github/` and `SECURITY.md`. After the first push, apply the remaining repository settings.
 6. Run `/speckit-constitution` with the input above.
 7. Describe the product and run `/speckit-specify` for the first feature, which creates the solution and the first projects. It also adds to `README.md` how to build and start the application. Every later feature updates the documents whose content it changes; the tasks template has a step for that.
