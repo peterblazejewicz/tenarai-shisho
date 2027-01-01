@@ -121,7 +121,7 @@ docs/project-setup.md          # changed: see below
 
 ### The build settings
 
-`tools/test_build_settings.py` copies the shared files next to a small library without packages and checks what needs no network: a code warning fails every release build and no debug build, a version in a project file fails, and only one package source is left. Warnings in markup and view tests need packages, so the temporary solution in [quickstart.md](quickstart.md) proves those.
+`tools/test_build_settings.py` copies the shared files next to a small library without packages and checks what needs no network: a warning fails every release build and no debug build, also when it does not come from the compiler, a version in a project file fails, and only one package source is left. Warnings in markup and view tests need packages, so the temporary solution in [quickstart.md](quickstart.md) proves those.
 
 ### The workflow
 

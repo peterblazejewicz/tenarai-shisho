@@ -23,6 +23,7 @@ Make a temporary clone outside the repository and enable the Git hooks in it. Se
 | Build the same with `dotnet build` | succeeds and shows the warning |
 | Write a version into a project file, build | fails with NU1008 |
 | Use a package with a known security notice, such as Newtonsoft.Json 12.0.1, run the command | `release build` fails with NU1903 and names the package |
+| Make one test fail, run the command | `tests` fails and names the test |
 | Remove both tests, run the command | `tests` fails |
 | Run `dotnet nuget list source` | only nuget.org |
 

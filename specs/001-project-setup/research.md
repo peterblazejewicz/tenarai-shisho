@@ -53,7 +53,7 @@ Checked 2027-01-01. "Tested" means in scratch folders on Windows with SDK 11.0.1
 | File | Content |
 |---|---|
 | `global.json` | SDK `11.0.101`, `rollForward` `latestFeature`, test runner `Microsoft.Testing.Platform` |
-| `nuget.config` | `<clear />`, then only `https://api.nuget.org/v3/index.json` |
+| `nuget.config` | `<clear />`, then only `https://api.nuget.org/v3/index.json`. A second `<clear />` for disabled sources |
 | `Directory.Build.props` | `TargetFramework` `net11.0`, `Nullable`, `ImplicitUsings`, `AnalysisLevel` `latest-recommended`, `Deterministic`. In Release: `TreatWarningsAsErrors` and `MSBuildTreatWarningsAsErrors` |
 | `Directory.Packages.props` | only `ManagePackageVersionsCentrally` |
 
@@ -65,10 +65,12 @@ Checked 2027-01-01. "Tested" means in scratch folders on Windows with SDK 11.0.1
 | Only `MSBuildTreatWarningsAsErrors` | fails, but passes when built again | fails, but passes when built again |
 | Both | fails, also when built again | fails, but passes when built again (see 5) |
 
-- **`nuget.config`:** without `<clear />`, sources from the user's own settings are added. Tested: one source with it, two without.
+- **`nuget.config`:** without `<clear />`, sources from the user's own settings are added. Tested: one source with it, two without. The user's settings can also disable nuget.org, and then no source is left. The second `<clear />` prevents that. Tested.
 - **A version in a project file** fails with NU1008, also in Debug. Tested.
 - **A package with a known security notice** fails the release build with NU1903, also when built again, and the message names the package. A debug build only warns. Tested with Newtonsoft.Json 12.0.1.
-- **A view test without a screen** passed on Windows, together with `xunit.v3.mtp-v2` 3.2.2 and `Avalonia.Headless.XUnit` 12.2.2. Linux and arm64 stay unproven until the first feature.
+- **A view test without a screen** passed on Windows, together with `xunit.v3.mtp-v2` 3.2.2 and `Avalonia.Headless.XUnit` 12.2.2. Linux, macOS and arm64 stay unproven until the first feature.
+- **Names count too.** `latest-recommended` includes naming rules, so a release build fails on a test method with underscores in its name (CA1707) and on a namespace that is a keyword in another .NET language (CA1716). Tested. The first feature either follows these rules or changes them for its test projects.
+- **A single test:** `dotnet test --project <folder> --filter-method <full name>` ran exactly one test. Tested with the same packages.
 
 ## 7. Are the hooks enabled?
 
