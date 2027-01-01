@@ -22,7 +22,7 @@ Do not give it a summary of this session: it reads every file itself. Wait for i
 
 Check the facts of the `<mode>` draft in `<folder>`. Read every file yourself.
 
-**Authority:** `AGENTS.md`, then `.specify/memory/constitution.md`, then the accepted records in `docs/adr/`, then the build configuration (`global.json`, `Directory.Build.props`, `Directory.Packages.props`, `*.slnx`, `*.csproj`), then the draft. Current versions always come from the build configuration. `spec.md` and `plan.md` are equal: neither decides a conflict between them.
+**Authority:** `README.md`, then `AGENTS.md`, then `.specify/memory/constitution.md`, then the accepted records in `docs/adr/`, then the build configuration (`global.json`, `Directory.Build.props`, `Directory.Packages.props`, `*.slnx`, `*.csproj`), then the draft. Current versions always come from the build configuration. `spec.md` and `plan.md` are equal: neither decides a conflict between them.
 
 **In every mode:**
 

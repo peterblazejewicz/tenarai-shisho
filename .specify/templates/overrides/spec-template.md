@@ -8,9 +8,9 @@
 
 **Affected Projects**: [Core / App / Desktop / Tooling / Documentation]
 
-**Platforms**: [Windows, macOS, Linux x64, Linux arm64 with a desktop session; a mobile or browser platform only if this feature adds it; or N/A]
+**Platforms**: [Windows, macOS, Linux x64, Linux arm64 board without a desktop session; a mobile or browser platform only if this feature adds it; or N/A]
 
-**Input Methods**: [Keyboard, Japanese text input, mouse, touch, pen; or N/A]
+**Input Methods**: [The input methods this feature uses, or N/A]
 
 **Input**: User description: "$ARGUMENTS"
 

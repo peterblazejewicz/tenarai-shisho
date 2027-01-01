@@ -495,6 +495,10 @@ $RECYCLE.BIN/
 CLAUDE.local.md
 .remember/
 
+# Experiment logs can hold private details, such as measurements. The folder has the same rule.
+docs/experiments/*
+!docs/experiments/.gitignore
+
 # Caches of Python tools and SpecKit
 .pytest_cache/
 .ruff_cache/

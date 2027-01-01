@@ -1,14 +1,14 @@
 # Tenarai Shisho: rules for agents
 
-A Japanese writing coach, built with .NET, C# and Avalonia. The repository is public. There is no application code yet.
+An offline coach for Japanese handwriting, built with .NET, C# and Avalonia. The repository is public. There is no application code yet.
 
-These rules always apply. When documents disagree, this file comes first, then the constitution, then the accepted decision records, then the build configuration, then the feature documents. Current versions always come from the build configuration.
+These rules always apply. When documents disagree, [README.md](README.md) comes first, then this file, then the constitution, then the accepted decision records, then the build configuration, then the feature documents. Current versions always come from the build configuration.
 
 ## Where things are
 
 - [docs/adr/](docs/adr/): what was decided and why, one short record each. Read the matching record before you change something it decides.
 - [docs/project-setup.md](docs/project-setup.md): layout, configuration files and GitHub settings, also those that do not exist yet.
-- `.specify/memory/constitution.md`: the principles for features. Still the empty template.
+- [.specify/memory/constitution.md](.specify/memory/constitution.md): the principles for features, and what is settled about the product.
 - `specs/`: one folder per feature, written by SpecKit.
 
 ## Commands
@@ -16,7 +16,7 @@ These rules always apply. When documents disagree, this file comes first, then t
 - Verify before every commit. There is no single verification command yet; until there is, say which checks you ran.
 - Test the Git hooks after every change in `.githooks/`: `uvx --with pytest-xdist pytest -n auto .githooks`
 - Enable the Git hooks once in each clone: `git config core.hooksPath "$(git rev-parse --show-toplevel)/.githooks"`
-- The Git hooks and SpecKit's scripts use Python. Install nothing into the system Python.
+- Write our own scripts in Python and run them through uv. Install nothing into the system Python.
 
 ## Git
 
@@ -39,11 +39,11 @@ These rules always apply. When documents disagree, this file comes first, then t
 
 ## Privacy
 
-- Nothing private goes into a file, a commit message, a branch or tag name, or text sent to GitHub with `gh`. Private means full local paths, names of machines, networks and private projects, network addresses, the exact hardware someone owns, mail addresses, and keys.
+- Nothing private goes into a file, a commit message, a branch or tag name, or text sent to GitHub with `gh`. Private means full local paths, names of machines, networks and private projects, network addresses, the exact hardware someone owns, how many devices, measurements taken on them, mail addresses, and keys.
 - Write in general terms instead: "a Linux arm64 board", or a path relative to the repository.
 - When a hook blocks a commit, change the text. Do not weaken a pattern to get past it.
 - Never open, print or copy `.git/info/leak-denylist`. It holds the private names.
-- The hooks do not see text sent with `gh`, or what a picture shows. Check those yourself.
+- The hooks do not see text sent with `gh`, what a picture shows, or what a sentence gives away. Check those yourself.
 - Commits made by a rebase, cherry-pick or revert are checked only at the push.
 
 ## Facts
@@ -63,7 +63,7 @@ These rules always apply. When documents disagree, this file comes first, then t
 ## Documents and agent files
 
 - Use `good-readme:guard` before you write or change a document for people, such as `README.md`. Update it in the same change as the behaviour it describes.
-- Build features through the `/speckit-*` skills, and run the hooks registered in `.specify/extensions.yml`.
+- Build features through the `/speckit-*` skills, and run the hooks registered in `.specify/extensions.yml`. Until the first feature is finished, do this only in Claude Code, because the review agents exist only there.
 - Change SpecKit templates only in `.specify/templates/overrides/`. Leave the stock templates and the `speckit-*` skills as SpecKit installed them.
 - Write project skills in `.agents/skills/`. Do not change the copied ones, which are listed in `.agents/vendored-skills.json`.
 - Keep all rules in this file. Antigravity does not read an `AGENTS.md` in a subfolder.

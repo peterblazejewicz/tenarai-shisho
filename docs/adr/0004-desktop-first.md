@@ -1,6 +1,6 @@
 # 4. Desktop first, ready for other platforms
 
-Status: accepted, 2027-01-01
+Status: accepted, 2027-01-01. Boards without a desktop session: superseded by [record 13](0013-boards-without-a-desktop.md)
 
 ## Decision
 

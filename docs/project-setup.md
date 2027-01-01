@@ -15,9 +15,8 @@ The form and the rules are in [record 1](adr/0001-short-decision-records.md).
 ### Not decided yet
 
 - The website: whether there is one, what it shows, and how it is built and published. The GitHub Pages settings wait for this.
-- The language of our own scripts, and with it how the verification command is written. Python is in use in two places already: the Git hooks are a Python script run through uv, and SpecKit was installed with its Python scripts.
 - Releases through app stores, and what their rules mean for the licences of our components. See [record 6](adr/0006-apache-2-licence.md).
-- How Antigravity runs the independent reviews. The agents that do them are written for Claude Code.
+- How Antigravity runs the independent reviews. The agents that do them are written for Claude Code. Until the first feature is finished, features are built in Claude Code only. Decide after that.
 
 ## Where versions are
 
@@ -49,13 +48,13 @@ tenarai-shisho/
   .claude/                   Claude Code settings, agents, skill pass-throughs
   .specify/  specs/          SpecKit and its feature documents
   .githooks/  .github/
-  docs/                      adr/ (decisions), experiments/, this document
+  docs/                      adr/ (decisions), experiments/ (logs, never committed), this document
   src/                       TenaraiShisho.Core, .App, .Desktop; later .Android, .iOS, .Browser
   tests/                     TenaraiShisho.Core.Tests, .App.Tests
-  tools/                     scripts for building and checking
+  tools/                     Python scripts for building and checking
 ```
 
-[Record 4](adr/0004-desktop-first.md) says what belongs in each project under `src/`. A folder is created when it gets its first file.
+[Record 4](adr/0004-desktop-first.md) says what belongs in each project under `src/`, and [record 13](adr/0013-boards-without-a-desktop.md) how the application runs on a board. A folder is created when it gets its first file.
 
 ## Build configuration
 
@@ -67,7 +66,7 @@ tenarai-shisho/
 - `Directory.Build.props` sets `Nullable`, `ImplicitUsings`, `AnalysisLevel` `latest-recommended`, and a deterministic build. Warnings are errors in Release and in CI, so Hot Reload still works in Debug. This needs both `TreatWarningsAsErrors` and `MSBuildTreatWarningsAsErrors`, because the first one does not cover warnings from XAML.
 - `Core` and `App` set `IsAotCompatible` and list `browser`, `android` and `ios` as `SupportedPlatform`. [Record 4](adr/0004-desktop-first.md) says what these warnings find and what they miss.
 - Views use compiled bindings with `x:DataType`. View models use the CommunityToolkit.Mvvm source generators on partial properties.
-- One verification command, the same on every computer and in CI, runs the format check, the Release build, the tests and the licence check. It also fails when the Git hooks are not enabled, when the two MCP files list different servers, when `.agents/skills.json` misses a `speckit-*` skill, or when a copied skill does not match its hash.
+- One verification command, a Python script ([record 14](adr/0014-python-scripts-through-uv.md)), is the same on every computer and in CI. It runs the format check, the Release build, the tests and the licence check. Our Python scripts are checked with Ruff and ty. It also fails when the Git hooks are not enabled, when the two MCP files list different servers, when `.agents/skills.json` misses a `speckit-*` skill, or when a copied skill does not match its hash.
 
 Avalonia's build package collects usage data. To switch this off, set an environment variable once on each computer ([record 3](adr/0003-avalonia-and-communitytoolkit-mvvm.md) says when it has no effect):
 
@@ -170,38 +169,6 @@ Workflows never use `pull_request_target`. A job that needs more than read acces
 
 Background: [best practices for repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/best-practices-for-repositories), [secure use of Actions](https://docs.github.com/en/actions/reference/security/secure-use), [Dependabot options](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference), [plans](https://docs.github.com/en/get-started/learning-about-github/githubs-plans).
 
-## Input for the constitution
-
-```text
-Create the constitution for Tenarai Shisho, a Japanese writing coach. The base decisions are the
-accepted records in docs/adr/. Link to them; do not copy them.
-
-Principles:
-1. Simple first. Build the smallest design that meets the request. A new project, layer,
-   interface or dependency needs a reason in the plan. cupid guards and reviews this.
-2. Facts are checked. APIs and versions are checked against the pinned package or the official
-   documentation, not against memory. Each SpecKit draft gets one fact-check in a fresh context.
-3. Tests first. Behaviour is described by a failing test before it is implemented. Every user
-   story has tests, also when the specification does not ask for them or a SpecKit command calls
-   them optional. No test depends on real time, network or order.
-4. The domain does not know the UI, and the UI does not know the platform.
-5. Reviewed in small steps. Each phase passes the verification command and one independent
-   review before its commit. Findings are confirmed or refuted with file and line.
-6. Written for readers. Commits follow good-commit, documents for people follow good-readme.
-   Code comments explain behaviour and do not cite planning identifiers.
-7. Safe to publish. No secrets, personal data, machine names or local paths in any tracked
-   file or commit message. The repository is public.
-8. Decisions are recorded. A decision that is expensive to undo, affects more than one feature,
-   or picks between real alternatives gets a record in docs/adr/, because the code does not show
-   the reason. A record is about a page, so that people read it and little in it can be wrong.
-   An accepted record is not changed; a new one supersedes it. A plan follows the accepted
-   records and links the ones it touches. To depart from one, write the new record first.
-
-Authority: AGENTS.md, then this constitution, then the accepted records, then build
-configuration, then feature documents. Current versions always come from the build configuration.
-Product principles are added when the product description exists.
-```
-
 ## Order of work
 
 A file is written as soon as its content is true, and not before. Visitors see whatever is pushed first.
@@ -211,6 +178,6 @@ A file is written as soon as its content is true, and not before. Visitors see w
 3. Add the agent setup: `.mcp.json`, `.claude/`, `.agents/`, the SpecKit `bug` extension, the hooks and the template overrides. Check in a new session of each tool that the skills and servers are listed.
 4. Add `global.json`, the build files and the verification command. Add `CONTRIBUTING.md`, because the commands it describes now exist: setting up a clone, the hooks and the private list, the switch for Avalonia's usage data, the plugins, the verification command, and the titles of commits and pull requests.
 5. Add `.github/` and `SECURITY.md`. After the first push, apply the remaining repository settings.
-6. Run `/speckit-constitution` with the input above.
+6. Write the constitution with `/speckit-constitution`. Update it in the same way when the product is described in detail.
 7. Describe the product and run `/speckit-specify` for the first feature, which creates the solution and the first projects. It also adds to `README.md` how to build and start the application. Every later feature updates the documents whose content it changes; the tasks template has a step for that.
 8. Add `CHANGELOG.md` with the first release.
