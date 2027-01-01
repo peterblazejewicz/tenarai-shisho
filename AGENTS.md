@@ -13,8 +13,7 @@ These rules always apply. When documents disagree, [README.md](README.md) comes 
 
 ## Commands
 
-- Verify before every commit. There is no single verification command yet; until there is, say which checks you ran.
-- Test the Git hooks after every change in `.githooks/`: `uvx --with pytest-xdist pytest -n auto .githooks`
+- Verify before every commit: `uv run tools/verify.py`. No check may fail. Say which checks were not run.
 - Enable the Git hooks once in each clone: `git config core.hooksPath "$(git rev-parse --show-toplevel)/.githooks"`
 - Write our own scripts in Python and run them through uv. Install nothing into the system Python.
 
