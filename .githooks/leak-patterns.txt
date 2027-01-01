@@ -1,0 +1,27 @@
+# Windows path
+(?<![a-z])[a-z]:(\\\\?|/)[\w.$-]
+# network share
+(?<![\w\\])(\\\\[a-z][\w.-]+\\|\\\\\\\\[a-z][\w.-]+\\\\)[\w$-]
+# drive path in a Unix shell
+(?<![\w.~/-])/(mnt/[a-z]|[c-h])/[\w.-]
+# home folder
+(?<![\w.])/(?-i:home|Users)/[\w.-]
+(?<![\w.])~/\w
+# private IP address
+(?<![\d.])(?!10\.0\.0\.0(?!\.?\d))(10(\.\d{1,3}){3}|(192\.168|169\.254|172\.(1[6-9]|2\d|3[01])|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7]))(\.\d{1,3}){2})(?!\.?\d)
+\b(f[cd][0-9a-f]{2}|fe80)(:[0-9a-f]{0,4}){2,7}
+# hardware address (MAC)
+\b([0-9a-f]{2}[:-]){5}[0-9a-f]{2}\b
+# network name
+\b(https?|wss?|ssh|sftp|rtsp|tcp)://([\w.-]+@)?(?!localhost\b)[\w-]+(?![\w.-])
+(?-i:(?<![\w-])[a-z0-9-]+\.(local|lan|home|internal|intranet)\b(?![.\w(-]))
+\b(ssh|scp|sftp)\s+[^\s@]+@
+\b(?!git@github\.com)[a-z_][\w-]*@[\w.-]+:[~/]
+# mail address
+(?<![\w.%+-])(?!(noreply@anthropic\.com|git@github\.com)(?![\w.-]))[\w.%+-]+@(?!users\.noreply\.github\.com\b|example\.(com|org)\b)[a-z0-9.-]+\.[a-z]{2,}
+# secret
+-----BEGIN [A-Z ]*PRIVATE KEY-----
+\beyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]{10,}
+\b(gh[pousr]_[a-z0-9]{30,}|github_pat_\w{40,}|hf_[a-z0-9]{30,}|sk-[\w-]{20,}|AKIA[0-9A-Z]{16})\b
+\b(api[_-]?key|token|secret|password|passwd|bearer|authorization)\b["']?\s*[:=]\s*["']?[\w./+-]{16,}
+[?&](token|sig|signature|key|access_token)=[\w%.-]{12,}

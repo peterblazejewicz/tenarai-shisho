@@ -1,0 +1,2 @@
+#!/bin/sh
+exec uv run --quiet --no-project --python '>=3.11' "$(dirname "$0")/leak_scan.py" pre-push "$@"

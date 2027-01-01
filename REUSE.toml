@@ -1,0 +1,22 @@
+version = 1
+
+# Our own files. Give every file that comes from someone else its own entry below.
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2027 Piotr Błażejewicz (Peter Blazejewicz)"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Our selection of rules from the .NET SDK's template, Avalonia and CommunityToolkit.
+[[annotations]]
+path = ".editorconfig"
+SPDX-FileCopyrightText = [
+    "Copyright (c) AvaloniaUI OÜ",
+    "Copyright © .NET Foundation and Contributors",
+]
+SPDX-License-Identifier = "MIT"
+
+# Template of the .NET SDK, with our changes.
+[[annotations]]
+path = ".gitignore"
+SPDX-FileCopyrightText = "Copyright (c) .NET Foundation and Contributors"
+SPDX-License-Identifier = "MIT"

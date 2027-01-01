@@ -1,0 +1,6 @@
+# LF in the repository and in every clone, on Windows too. This wins over core.autocrlf.
+* text=auto eol=lf
+
+# Windows needs CRLF in these.
+*.bat text eol=crlf
+*.cmd text eol=crlf
