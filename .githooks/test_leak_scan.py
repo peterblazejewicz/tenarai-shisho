@@ -178,6 +178,7 @@ def test_speckit_file_with_address_examples(repo, name):
     result = repo.commit("Refuse 192.168.0.0/16.\n", name)
     assert result.returncode == 0, result.stderr
     assert_blocked(repo.commit("on fakehost77\n", name), "private list")
+    assert_blocked(repo.commit("ask alice@mail.test.pl\n", name), "mail address")
 
 
 def test_file_name_is_blocked(repo):
