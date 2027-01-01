@@ -1,6 +1,6 @@
 # Research: Project setup before the first application code
 
-Checked 2027-01-01. "Tested" means in scratch folders on Windows with SDK 11.0.101, unless it says otherwise. The command, its tests and the temporary solution also passed on Linux x64 (Ubuntu 24.04). Nothing here has run on a GitHub runner yet.
+Checked 2027-01-01. "Tested" means in scratch folders on Windows with SDK 11.0.101, unless it says otherwise. The command, its tests and the temporary solution also passed on Linux x64 (Ubuntu 24.04). Section 11 says what the first runs on GitHub showed.
 
 ## 1. The form of the verification command
 
@@ -102,17 +102,20 @@ Checked 2027-01-01. "Tested" means in scratch folders on Windows with SDK 11.0.1
 
 - **Decision:** `.github/dependabot.yml` with `dotnet-sdk`, `github-actions` and `nuget`, weekly, each with one group. Titles start with `build` for the SDK and packages and `ci` for actions, as `AGENTS.md` asks. `nuget` ignores major updates of `xunit.v3*` ([record 5](../../docs/adr/0005-xunit-v3.md)).
 - **Rationale:** the names and options are in the [options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference). New versions wait three days by default. Dependabot also [updates the lockfile](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies).
-- **`nuget` before there is a package:** from Dependabot's source we expect no pull request and no error. Not tested.
-- **Pull requests only from collaborators** is switched on for the repository. People report in a [GitHub discussion](https://github.com/orgs/community/discussions/187038) that Dependabot can still open pull requests. The documentation does not say so. The first weekly run will show it.
+- **`nuget` before there is a package:** no pull request and no error, as Dependabot's source suggested. The first run showed it.
+- **Pull requests only from collaborators** is switched on for the repository. People report in a [GitHub discussion](https://github.com/orgs/community/discussions/187038) that Dependabot can still open pull requests. The documentation does not say so. Not shown yet, because the first runs found nothing to update.
 - The five tools of the command, uv and the runner labels are updated by hand.
 
-## 11. Open until something is pushed
+## 11. What the first runs on GitHub showed
 
-| What | Shown by |
+Checked 2027-01-01, with the first two pull requests and the first run on `main`.
+
+| What | Result |
 |---|---|
-| uv is found after `pipx install` on each runner | the first pull request, and for macOS the first run on `main` |
-| The command and the hook tests pass on Linux arm64, on macOS, and on the runners for Linux x64 and Windows | the same |
-| The lockfile check works with the read-only token | the first pull request |
-| Dependabot can open pull requests, can update the tag `verify/v0.5.1`, and reports no error for `nuget` | its first weekly run |
-| The rule for `main` works as [record 11](../../docs/adr/0011-pull-requests-into-main.md) says | a direct push that is refused |
-| Code scanning works while actions have to be pinned | the first scan |
+| uv is found after `pipx install` on each runner | Yes, on all four |
+| The command and the hook tests pass on Linux arm64, on macOS, and on the runners for Linux x64 and Windows | Yes. The three checks of the application were not run, because there is no solution |
+| The lockfile check works with the read-only token | Yes |
+| The rule for `main` works as [record 11](../../docs/adr/0011-pull-requests-into-main.md) says | Yes. A direct push was refused, and a pull request with a format mistake could not be merged without the owner's exception |
+| Code scanning works while actions have to be pinned | Yes, for Python. The workflow files were not scanned yet |
+| Dependabot reports no error for `nuget`, and reads the tag `verify/v0.5.1` as version 0.5.1 | Yes |
+| Dependabot can open pull requests | Open. Everything was up to date |
