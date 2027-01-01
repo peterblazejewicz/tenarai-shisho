@@ -69,7 +69,7 @@ You do not need an Avalonia licence. If the only ones on your computer are Commu
 uv run tools/verify.py
 ```
 
-The first run downloads the tools. The last line has to say `0 failed`. Three checks are not run, because there is no application yet. If a check fails, the lines below its name say what is wrong. The command also checks step 1, but not steps 2 and 3.
+The first run downloads the tools. The last line has to say `0 failed`. Three checks are not run, because there is no application yet. If a check fails, the lines below its name say what is wrong. The command also checks that the hooks are enabled, but not your mail address or steps 2 and 3.
 
 ### 5. Install the plugins for Claude Code
 

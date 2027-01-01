@@ -1,6 +1,6 @@
 """Runs the real hooks in throwaway repositories. All names and addresses are invented.
 
-Run with: uvx --with pytest-xdist pytest -n auto .githooks
+Run with: uvx --python 3.14 --with-requirements tools/verify.py pytest -n auto .githooks
 """
 
 import os
