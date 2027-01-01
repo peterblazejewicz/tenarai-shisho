@@ -208,14 +208,14 @@ description: "Task list for the project setup before the first application code"
 
 **Purpose**: The documents describe what exists now
 
-- [ ] T068 [P] Correct `docs/project-setup.md` with `good-readme:guard`: every row of the table of conflicts at the end of [spec.md](spec.md), and the points for this file under "The documents" in [plan.md](plan.md). Steps 1, 4 and 5 stay in "Order of work"
-- [ ] T069 [P] Link `CONTRIBUTING.md` and `SECURITY.md` in `README.md`, with `good-readme:guard`
-- [ ] T070 Check `docs/project-setup.md`, `AGENTS.md` and `README.md`: part C, step 6; expected: none of the ten conflicts is left (SC-009, no conflict left)
-- [ ] T071 Check `THIRD-PARTY-NOTICES.md`: part C, step 7; expected: every entry in New Dependencies has its row
-- [ ] T072 Run parts A to C of [quickstart.md](quickstart.md) once more on the finished state, in new temporary clones, and delete these. Copy the files of this phase into each clone, because they are not committed yet, and enable the Git hooks before part A; expected: as written there
-- [ ] T073 Verify: run `uv run tools/verify.py`; no check fails
-- [ ] T074 Review: the `phase-reviewer` agent reviews the diff of this phase once; mark each finding confirmed or refuted with file and line, fix the confirmed ones, and verify again
-- [ ] T075 Commit: stage the files of this phase and `specs/001-project-setup/tasks.md` by explicit path and write the message with `good-commit:guard`; do not push
+- [x] T068 [P] Correct `docs/project-setup.md` with `good-readme:guard`: every row of the table of conflicts at the end of [spec.md](spec.md), and the points for this file under "The documents" in [plan.md](plan.md). Steps 1, 4 and 5 stay in "Order of work"
+- [x] T069 [P] Link `CONTRIBUTING.md` and `SECURITY.md` in `README.md`, with `good-readme:guard`
+- [x] T070 Check `docs/project-setup.md`, `AGENTS.md` and `README.md`: part C, step 6; expected: none of the ten conflicts is left (SC-009, no conflict left)
+- [x] T071 Check `THIRD-PARTY-NOTICES.md`: part C, step 7; expected: every entry in New Dependencies has its row
+- [x] T072 Run parts A to C of [quickstart.md](quickstart.md) once more on the finished state, in new temporary clones, and delete these. Copy the files of this phase into each clone, because they are not committed yet, and enable the Git hooks before part A; expected: as written there
+- [x] T073 Verify: run `uv run tools/verify.py`; no check fails
+- [x] T074 Review: the `phase-reviewer` agent reviews the diff of this phase once; mark each finding confirmed or refuted with file and line, fix the confirmed ones, and verify again
+- [x] T075 Commit: stage the files of this phase and `specs/001-project-setup/tasks.md` by explicit path and write the message with `good-commit:guard`; do not push
 
 ---
 

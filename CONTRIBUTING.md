@@ -4,7 +4,7 @@ Tenarai Shisho, an offline coach for Japanese handwriting, is just starting. The
 
 ## Report a problem or an idea
 
-[Issues](https://github.com/peterblazejewicz/tenarai-shisho/issues) are welcome, for problems and for ideas.
+[Issues](https://github.com/peterblazejewicz/tenarai-shisho/issues) are welcome, for problems and for ideas. Everyone can read them, so please report a vulnerability privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## Send a change
 
