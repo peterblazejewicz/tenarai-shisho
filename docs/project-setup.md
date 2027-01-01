@@ -152,7 +152,7 @@ Before the first push:
 
 | Page | Setting |
 |---|---|
-| General, Features | Turn off Projects and Wikis. Discussions is already off |
+| General, Features | Turn off Projects and Wikis. Discussions is already off. Let only collaborators open pull requests |
 | General, Pull Requests | Turn off merge commits, keep squash and rebase. Delete head branches automatically |
 | Actions, General | Require actions to be pinned to a full-length commit SHA. Allow only actions by GitHub. Require approval for all external contributors |
 | Advanced Security | Turn on private vulnerability reporting, Dependabot alerts and Dependabot security updates |

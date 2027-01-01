@@ -54,5 +54,5 @@ From the push on:
 2. The owner adds the rule for `main` and turns on code scanning. Expected: a direct push is refused, and the first scan ends without an error. Then read the settings for "after the first push" with `gh api` and compare them with the section "Settings" in `docs/project-setup.md`. Expected: no difference.
 3. Push a deliberate format mistake in `tools/`. Expected: `verify` fails on all three platforms, the log names `script quality`, and only the owner's exception could merge the pull request. Undo it.
 4. Merge. Expected: `verify` runs on macOS, and the next pull request opens with the template. GitHub uses it only [from the default branch](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates).
-5. Open the Security page as a visitor. Expected: "Report a vulnerability" is there.
+5. Open the "Security and quality" page as a visitor. Expected: "Report a vulnerability" is there.
 6. After a week, look at Dependabot's log. Expected: no error for any of the three kinds of updates, and a pull request if there is a newer version that is at least three days old.
