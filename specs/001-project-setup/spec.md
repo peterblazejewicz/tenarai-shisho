@@ -103,7 +103,7 @@ The owner applies the repository settings. Someone who finds a vulnerability can
 
 **Acceptance Scenarios**:
 
-1. **Given** someone who found a vulnerability, **When** they open `SECURITY.md` or the Security page of the repository, **Then** they find a private way to report it and what answer they can expect.
+1. **Given** someone who found a vulnerability, **When** they open `SECURITY.md` or the "Security and quality" page of the repository, **Then** they find a private way to report it and what answer they can expect.
 2. **Given** the settings for "before the first push", **When** they are read from GitHub before that push, **Then** each one matches the document.
 3. **Given** a first pull request whose checks have passed, **When** the owner adds the rule for `main`, **Then** a direct push to `main` is refused, and a pull request with a failed check can be merged only by the owner's exception in [record 11](../../docs/adr/0011-pull-requests-into-main.md).
 

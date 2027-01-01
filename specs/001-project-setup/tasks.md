@@ -190,15 +190,15 @@ description: "Task list for the project setup before the first application code"
 
 ### Implementation for User Story 5
 
-- [ ] T062 [US5] Write `SECURITY.md` with `good-readme:guard`: GitHub's private vulnerability reporting as the way to report, no released version yet, and an answer as soon as the owner can give one, without a fixed time (FR-023, content of the policy)
+- [x] T062 [US5] Write `SECURITY.md` with `good-readme:guard`: GitHub's private vulnerability reporting as the way to report, no released version yet, and an answer as soon as the owner can give one, without a fixed time (FR-023, content of the policy)
 
 ### Checks for User Story 5
 
-- [ ] T063 [US5] Check `SECURITY.md`: the last step of part D before the push; expected: as written there
-- [ ] T064 [US5] Add the setting that is on but missing from "Settings" in `docs/project-setup.md`, with `good-readme:guard`: under "Before the first push", only collaborators can open pull requests (`pull_request_creation_policy` is `collaborators_only`). Then check all settings for "before the first push" against the document, only by reading with `gh api`: `repos/{owner}/{repo}`, and below it `actions/permissions`, `actions/permissions/selected-actions`, `actions/permissions/workflow`, `actions/permissions/fork-pr-contributor-approval`, `private-vulnerability-reporting`, `vulnerability-alerts` and `automated-security-fixes`; expected: no difference. Report a difference to the owner and change nothing (FR-025, only the owner changes settings)
-- [ ] T065 [US5] Verify: run `uv run tools/verify.py`; no check fails
-- [ ] T066 [US5] Review: the `phase-reviewer` agent reviews the diff of this phase once; mark each finding confirmed or refuted with file and line, fix the confirmed ones, and verify again
-- [ ] T067 [US5] Commit: stage `SECURITY.md`, `docs/project-setup.md` and `specs/001-project-setup/tasks.md` by explicit path and write the message with `good-commit:guard`; do not push
+- [x] T063 [US5] Check `SECURITY.md`: the last step of part D before the push; expected: as written there
+- [x] T064 [US5] Add the setting that is on but missing from "Settings" in `docs/project-setup.md`, with `good-readme:guard`: under "Before the first push", only collaborators can open pull requests (`pull_request_creation_policy` is `collaborators_only`). Then check all settings for "before the first push" against the document, only by reading with `gh api`: `repos/{owner}/{repo}`, and below it `actions/permissions`, `actions/permissions/selected-actions`, `actions/permissions/workflow`, `actions/permissions/fork-pr-contributor-approval`, `private-vulnerability-reporting`, `vulnerability-alerts` and `automated-security-fixes`; expected: no difference. Report a difference to the owner and change nothing (FR-025, only the owner changes settings)
+- [x] T065 [US5] Verify: run `uv run tools/verify.py`; no check fails
+- [x] T066 [US5] Review: the `phase-reviewer` agent reviews the diff of this phase once; mark each finding confirmed or refuted with file and line, fix the confirmed ones, and verify again
+- [x] T067 [US5] Commit: stage `SECURITY.md`, `docs/project-setup.md` and `specs/001-project-setup/tasks.md` by explicit path and write the message with `good-commit:guard`; do not push
 
 **Checkpoint**: Nothing in the repository or its settings stands in the way of the first push
 
