@@ -197,7 +197,7 @@ The owner applies the repository settings. Someone who finds a vulnerability can
 ## Assumptions
 
 - **No application yet.** As in step 7 of "Order of work", the first feature creates the solution and the first projects. Until then checks 1 to 3 have nothing to check, and a green pull request says nothing about them.
-- **Some things stay unproven until the first feature.** Tests of views on Linux without a screen, on macOS and on arm64 are not tried here ([record 5](../../docs/adr/0005-xunit-v3.md)). The first pull request with a test of a view will show it, and for macOS the run after its merge.
+- **Some things stay unproven until the first feature.** Tests of views on macOS and on arm64 are not tried here ([record 5](../../docs/adr/0005-xunit-v3.md)). On Linux x64, one passed without a display ([research.md](research.md), section 6). The first pull request with a test of a view will show it, and for macOS the run after its merge.
 - **Parts of User Stories 3, 4 and 5 can be tested only after the owner has pushed.** Until then they count as open, not as done. For User Story 3 this is scenario 5: GitHub uses a pull request template only when it is on the default branch.
 - **The tools that the command downloads are updated by hand.** FR-022 does not cover them.
 - **The licence check looks only at the files in the repository.** Whether the licence of a new package fits [record 6](../../docs/adr/0006-apache-2-licence.md) is still checked by a person.

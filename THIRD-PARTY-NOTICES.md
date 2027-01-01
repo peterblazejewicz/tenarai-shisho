@@ -18,3 +18,6 @@ We only run the tools below, to check the repository. They are not part of Tenar
 | [REUSE tool](https://codeberg.org/fsfe/reuse-tool) | `tools/verify.py` | Apache-2.0, CC0-1.0, CC-BY-SA-4.0 and GPL-3.0-or-later |
 | [Ruff](https://github.com/astral-sh/ruff) | `tools/verify.py` | MIT |
 | [ty](https://github.com/astral-sh/ty) | `tools/verify.py` | MIT |
+| [actions/checkout](https://github.com/actions/checkout) | `.github/workflows/ci.yml` | MIT |
+| [actions/setup-dotnet](https://github.com/actions/setup-dotnet) | `.github/workflows/ci.yml` | MIT |
+| [gh-actions-lock](https://github.com/github/gh-actions-lock) | `.github/workflows/ci.yml`, and to write `actions.lock` | MIT |

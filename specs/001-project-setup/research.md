@@ -1,6 +1,6 @@
 # Research: Project setup before the first application code
 
-Checked 2027-01-01. "Tested" means in scratch folders on Windows with SDK 11.0.101, unless it says otherwise. Nothing here has run on a GitHub runner yet.
+Checked 2027-01-01. "Tested" means in scratch folders on Windows with SDK 11.0.101, unless it says otherwise. The command, its tests and the temporary solution also passed on Linux x64 (Ubuntu 24.04). Nothing here has run on a GitHub runner yet.
 
 ## 1. The form of the verification command
 
@@ -68,7 +68,7 @@ Checked 2027-01-01. "Tested" means in scratch folders on Windows with SDK 11.0.1
 - **`nuget.config`:** without `<clear />`, sources from the user's own settings are added. Tested: one source with it, two without. The user's settings can also disable nuget.org, and then no source is left. The second `<clear />` prevents that. Tested.
 - **A version in a project file** fails with NU1008, also in Debug. Tested.
 - **A package with a known security notice** fails the release build with NU1903, also when built again, and the message names the package. A debug build only warns. Tested with Newtonsoft.Json 12.0.1.
-- **A view test without a screen** passed on Windows, together with `xunit.v3.mtp-v2` 3.2.2 and `Avalonia.Headless.XUnit` 12.2.2. Linux, macOS and arm64 stay unproven until the first feature.
+- **A view test without a screen** passed on Windows and on Linux x64 without a display, together with `xunit.v3.mtp-v2` 3.2.2 and `Avalonia.Headless.XUnit` 12.2.2. macOS and arm64 stay unproven until the first feature.
 - **Names count too.** `latest-recommended` includes naming rules, so a release build fails on a test method with underscores in its name (CA1707) and on a namespace that is a keyword in another .NET language (CA1716). Tested. The first feature either follows these rules or changes them for its test projects.
 - **A single test:** `dotnet test --project <folder> --filter-method <full name>` ran exactly one test. Tested with the same packages.
 
@@ -92,7 +92,7 @@ Checked 2027-01-01. "Tested" means in scratch folders on Windows with SDK 11.0.1
 - **Decision:** one file, `.github/workflows/ci.yml`, with two jobs:
   - `verify`, for pull requests on `ubuntu-26.04`, `ubuntu-26.04-arm` and `windows-2025`, and for `main` on `macos-26`
   - `lockfile`, which runs `github/gh-actions-lock@verify/v0.5.1`
-- **The SDK:** all four images have 11.0.101 today. `setup-dotnet` is there for the day when an update raises `global.json` before the images have the new version.
+- **The SDK:** all four images have 11.0.101 today. `setup-dotnet` is there for the day when an update raises `global.json` before the images have the new version. Because of `rollForward`, it installs the newest 11.0 SDK, which can be newer than the one in `global.json`. [Record 2](../../docs/adr/0002-dotnet-11.md) accepts that.
 - **Actions:** [`actions/checkout`](https://github.com/actions/checkout/releases) v7.0.1 without stored credentials, [`actions/setup-dotnet`](https://github.com/actions/setup-dotnet/releases) v6.1.0, which reads `global.json`, and the [lockfile check](https://github.com/github/gh-actions-lock). All three are by GitHub.
 - **Labels with a version**, because the ruleset names the jobs, and GitHub's own pages disagree today about the version behind `ubuntu-latest`. There is no `-latest` label for Ubuntu on arm64.
 - **uv:** `pipx install uv==0.14.0`. uv is not on the [runner images](https://github.com/actions/runner-images), but pipx is. The action from the makers of uv is not by GitHub, so the repository setting blocks it.
@@ -111,8 +111,8 @@ Checked 2027-01-01. "Tested" means in scratch folders on Windows with SDK 11.0.1
 | What | Shown by |
 |---|---|
 | uv is found after `pipx install` on each runner | the first pull request, and for macOS the first run on `main` |
-| The command and the hook tests pass on Linux and macOS | the same |
+| The command and the hook tests pass on Linux arm64, on macOS, and on the runners for Linux x64 and Windows | the same |
 | The lockfile check works with the read-only token | the first pull request |
-| Dependabot can open pull requests, and reports no error for `nuget` | its first weekly run |
+| Dependabot can open pull requests, can update the tag `verify/v0.5.1`, and reports no error for `nuget` | its first weekly run |
 | The rule for `main` works as [record 11](../../docs/adr/0011-pull-requests-into-main.md) says | a direct push that is refused |
 | Code scanning works while actions have to be pinned | the first scan |
