@@ -1,6 +1,6 @@
 # Tenarai Shisho
 
-Tenarai Shisho is an offline coach for Japanese handwriting. It will read a photograph of a handwritten page, show what to improve, and redraw the sentences as a model to copy. It is planned for small Linux arm64 boards and as a desktop application. Versions for Android, iOS, iPadOS and the browser may follow.
+Tenarai Shisho is an offline coach for Japanese handwriting. It will read a photograph of a handwritten page, show what to improve, and redraw the sentences as a model to copy. It is planned as a desktop application for Windows, macOS and Linux, and for small Linux arm64 boards. Versions for Android, iOS, iPadOS and the browser may follow.
 
 ## Status
 
