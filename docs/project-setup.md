@@ -163,8 +163,8 @@ Already correct: secret scanning, push protection, and the read-only workflow to
 After the first push:
 
 - Push `main` first, so that it becomes the default branch.
-- After the checks of the first pull request have passed, add the ruleset of [record 11](adr/0011-pull-requests-into-main.md) for `main`, with the pull request jobs of `ci.yml` as required checks. A push to `main` runs the verification command only on macOS, so its jobs for the other platforms do not appear before that. Also require linear history, and forbid force pushes and deletion. Put the repository administrator role on the bypass list, with the mode "For pull requests only".
 - Turn on code scanning with GitHub's default setup as soon as `main` is pushed. It finds our Python scripts, and the workflow and C# once they are on `main`.
+- After the checks of the first pull request have passed, add the ruleset of [record 11](adr/0011-pull-requests-into-main.md) for `main`, with the pull request jobs of `ci.yml` as required checks. A push to `main` runs the verification command only on macOS, so its jobs for the other platforms do not appear before that. Also require linear history, and forbid force pushes and deletion. Require code scanning results from CodeQL, and block errors and security alerts that are high or worse. Without code scanning, this blocks every merge, so turn that on first. Put the repository administrator role on the bypass list, with the mode "For pull requests only".
 
 Workflows never use `pull_request_target`. A job that needs more than read access asks for it itself.
 
