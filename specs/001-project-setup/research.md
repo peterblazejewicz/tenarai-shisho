@@ -108,7 +108,7 @@ Checked 2027-01-01. "Tested" means in scratch folders on Windows with SDK 11.0.1
 
 ## 11. What the first runs on GitHub showed
 
-Checked 2027-01-01, with the first two pull requests and the first run on `main`.
+Checked 2027-01-01, with the first three pull requests and the first run on `main`.
 
 | What | Result |
 |---|---|
@@ -116,6 +116,6 @@ Checked 2027-01-01, with the first two pull requests and the first run on `main`
 | The command and the hook tests pass on Linux arm64, on macOS, and on the runners for Linux x64 and Windows | Yes. The three checks of the application were not run, because there is no solution |
 | The lockfile check works with the read-only token | Yes |
 | The rule for `main` works as [record 11](../../docs/adr/0011-pull-requests-into-main.md) says | Yes. A direct push was refused, and a pull request with a format mistake could not be merged without the owner's exception |
-| Code scanning works while actions have to be pinned | Yes, for Python. The workflow files were not scanned yet |
+| Code scanning works while actions have to be pinned | Yes, for Python and the workflow files |
 | Dependabot reports no error for `nuget`, and reads the tag `verify/v0.5.1` as version 0.5.1 | Yes |
 | Dependabot can open pull requests | Open. Everything was up to date |
