@@ -17,7 +17,7 @@ SHARED_FILES = [
     "Directory.Build.props",
     "Directory.Packages.props",
 ]
-PROJECT = '<Project Sdk="Microsoft.NET.Sdk">{items}</Project>\n'
+PROJECT   = '<Project Sdk="Microsoft.NET.Sdk">{items}</Project>\n'
 CODE = """namespace Small;
 
 public static class Counter
