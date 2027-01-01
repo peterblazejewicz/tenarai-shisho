@@ -202,6 +202,7 @@ The owner applies the repository settings. Someone who finds a vulnerability can
 - **The tools that the command downloads are updated by hand.** FR-022 does not cover them.
 - **The licence check looks only at the files in the repository.** Whether the licence of a new package fits [record 6](../../docs/adr/0006-apache-2-licence.md) is still checked by a person.
 - **A vulnerability report gets an answer as soon as the owner can give one.** `SECURITY.md` promises no fixed time.
+- **The guide covers the plugins for Claude Code only.** FR-015 asks for both coding agents. The owner decided on 2027-01-01 to set up and try the plugins for Antigravity when SpecKit moves there, so that part stays open.
 - **SpecKit's own scripts are not ours.** They stay as installed, and check 5 leaves them out ([record 14](../../docs/adr/0014-python-scripts-through-uv.md)).
 - **Out of scope:** the product and anything that describes it, the website, releases and a changelog, issue forms, a code owners file, and how Antigravity runs the independent reviews.
 

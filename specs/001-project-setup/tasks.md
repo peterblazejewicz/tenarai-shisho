@@ -138,18 +138,18 @@ description: "Task list for the project setup before the first application code"
 
 ### Implementation for User Story 3
 
-- [ ] T042 [US3] Try the plugin commands for `CONTRIBUTING.md`, for the seven plugins in `.claude/settings.json`: `claude plugin install` for Claude Code, and `agy plugin validate` for Antigravity, which installs nothing. Then try `agy plugin install` with one plugin, and uninstall it again. Ask the owner before anything is installed. The guide gets the form that worked, for each plugin that `validate` accepts. If no form was tried or none worked, leave the Antigravity commands out and report FR-015 (content of the guide) as open
-- [ ] T043 [US3] Write `CONTRIBUTING.md` with `good-readme:guard`, with everything that FR-015 (content of the guide) and FR-016 (issues yes, pull requests not yet) name. The line that enables the hooks is the one in `AGENTS.md`. The private list may be empty but has to exist
-- [ ] T044 [US3] Write `.github/PULL_REQUEST_TEMPLATE.md`, which asks for what `CONTRIBUTING.md` requires and nothing else. Add no issue forms and no code owners file
+- [x] T042 [US3] Try the plugin commands for `CONTRIBUTING.md`, for the seven plugins in `.claude/settings.json`: `claude plugin install` for Claude Code, and `agy plugin validate` for Antigravity, which installs nothing. Then try `agy plugin install` with one plugin, and uninstall it again. Ask the owner before anything is installed. The guide gets the form that worked, for each plugin that `validate` accepts. If no form was tried or none worked, leave the Antigravity commands out and report FR-015 (content of the guide) as open
+- [x] T043 [US3] Write `CONTRIBUTING.md` with `good-readme:guard`, with everything that FR-015 (content of the guide) and FR-016 (issues yes, pull requests not yet) name. The line that enables the hooks is the one in `AGENTS.md`. The private list may be empty but has to exist
+- [x] T044 [US3] Write `.github/PULL_REQUEST_TEMPLATE.md`, which asks for what `CONTRIBUTING.md` requires and nothing else. Add no issue forms and no code owners file
 
 ### Checks for User Story 3
 
-- [ ] T045 [US3] Check `CONTRIBUTING.md` in a new clone: part C, step 1. Copy the two new files into the clone, because they are not committed yet. Use a fresh agent that gets only the guide; plugins that the computer already has count as installed. It sets the switch for usage data only for its session, and asks the owner before anything else on the computer changes; expected: the command passes, in less than 15 minutes without downloads (SC-005, time for a new clone)
-- [ ] T046 [US3] Check the leak check in that clone: part C, step 2; expected: the commit is blocked with an explanation. Delete the clone
-- [ ] T047 [US3] Check `CONTRIBUTING.md` and `.github/PULL_REQUEST_TEMPLATE.md` by reading: part C, steps 3 to 5; expected: as written there
-- [ ] T048 [US3] Verify: run `uv run tools/verify.py`; no check fails
-- [ ] T049 [US3] Review: the `phase-reviewer` agent reviews the diff of this phase once; mark each finding confirmed or refuted with file and line, fix the confirmed ones, and verify again
-- [ ] T050 [US3] Commit: stage the files of this phase and `specs/001-project-setup/tasks.md` by explicit path and write the message with `good-commit:guard`; do not push
+- [x] T045 [US3] Check `CONTRIBUTING.md` in a new clone: part C, step 1. Copy the two new files into the clone, because they are not committed yet. Use a fresh agent that gets only the guide; plugins that the computer already has count as installed. It sets the switch for usage data only for its session, and asks the owner before anything else on the computer changes; expected: the command passes, in less than 15 minutes without downloads (SC-005, time for a new clone)
+- [x] T046 [US3] Check the leak check in that clone: part C, step 2; expected: the commit is blocked with an explanation. Delete the clone
+- [x] T047 [US3] Check `CONTRIBUTING.md` and `.github/PULL_REQUEST_TEMPLATE.md` by reading: part C, steps 3 to 5; expected: as written there
+- [x] T048 [US3] Verify: run `uv run tools/verify.py`; no check fails
+- [x] T049 [US3] Review: the `phase-reviewer` agent reviews the diff of this phase once; mark each finding confirmed or refuted with file and line, fix the confirmed ones, and verify again
+- [x] T050 [US3] Commit: stage the files of this phase and `specs/001-project-setup/tasks.md` by explicit path and write the message with `good-commit:guard`; do not push
 
 **Checkpoint**: Another computer can be set up from the guide
 
