@@ -109,7 +109,7 @@ A skill is written in `.agents/skills/<name>/`. Its pass-through file `.claude/s
 
 `.claude/settings.json` names the marketplaces and enables the plugins. That does not install them: each clone needs `claude plugin install <name>@<marketplace> --scope project` once, unless the plugin is already installed for the user.
 
-Antigravity cannot read a project's plugin list or add third-party marketplaces. `CONTRIBUTING.md` gives the `agy plugin install` command for each plugin.
+Antigravity cannot read a project's plugin list or add third-party marketplaces. Its plugins are set up and tried when SpecKit moves there.
 
 ### MCP servers
 
