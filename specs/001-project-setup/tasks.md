@@ -40,11 +40,11 @@ description: "Task list for the project setup before the first application code"
 
 **Purpose**: The SDK version and the test runner, which the tests of User Stories 1 and 2 both need
 
-- [ ] T002 Add `global.json` with the values in [research.md](research.md), section 6
-- [ ] T003 Check `global.json`: run `dotnet --version` at the root; expected: 11.0.101 or a newer 11.0 SDK
-- [ ] T004 Verify: the command does not exist yet, so run the hook tests with the line in `AGENTS.md`, and the licence check with `uvx --from "reuse[charset-normalizer]==6.3.0" reuse lint`; both pass
-- [ ] T005 Review: the `phase-reviewer` agent reviews the diff of this phase once; mark each finding confirmed or refuted with file and line, fix the confirmed ones, and verify again
-- [ ] T006 Commit: stage `global.json` and `specs/001-project-setup/tasks.md` by explicit path and write the message with `good-commit:guard`; do not push
+- [x] T002 Add `global.json` with the values in [research.md](research.md), section 6
+- [x] T003 Check `global.json`: run `dotnet --version` at the root; expected: 11.0.101 or a newer 11.0 SDK
+- [x] T004 Verify: the command does not exist yet, so run the hook tests with the line in `AGENTS.md`, and the licence check with `uvx --from "reuse[charset-normalizer]==6.3.0" reuse lint`; both pass
+- [x] T005 Review: the `phase-reviewer` agent reviews the diff of this phase once; mark each finding confirmed or refuted with file and line, fix the confirmed ones, and verify again
+- [x] T006 Commit: stage `global.json` and `specs/001-project-setup/tasks.md` by explicit path and write the message with `good-commit:guard`; do not push
 
 **Checkpoint**: The user stories can start
 
