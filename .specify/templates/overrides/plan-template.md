@@ -24,7 +24,7 @@
 
 **Storage**: [if applicable, e.g., files, SQLite or N/A]
 
-**Testing**: xUnit v3 on Microsoft.Testing.Platform; Avalonia headless platform for views
+**Testing**: xUnit v3 on Microsoft.Testing.Platform; Avalonia headless platform for views. Documents, configuration files, workflows and settings on GitHub: [how each one is checked and what is expected, or N/A]
 
 **Target Platform**: [the platforms named in the spec]
 
