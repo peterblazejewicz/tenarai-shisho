@@ -104,27 +104,27 @@ description: "Task list for the project setup before the first application code"
 
 > **Write these tests first and see them fail before the implementation.**
 
-- [ ] T027 [US2] Test the shared build files in `tools/test_build_settings.py`. Each case copies them next to a small library that has no package and sets no target framework itself. An unused variable fails two runs of `dotnet build -c Release` in a row and is named, while `dotnet build` passes and shows it. A version in the project file fails with NU1008. With a second `nuget.config` in the folder above that adds another source, `dotnet nuget list source` shows only nuget.org
-- [ ] T028 [US2] Run `uvx --with-requirements tools/verify.py pytest -n auto tools/test_build_settings.py`; expected: each test fails because a shared file is missing
+- [x] T027 [US2] Test the shared build files in `tools/test_build_settings.py`. Each case copies them next to a small library that has no package and sets no target framework itself. An unused variable fails two runs of `dotnet build -c Release` in a row and is named, while `dotnet build` passes and shows it. A version in the project file fails with NU1008. With a second `nuget.config` in the folder above that adds another source, `dotnet nuget list source` shows only nuget.org
+- [x] T028 [US2] Run `uvx --with-requirements tools/verify.py pytest -n auto tools/test_build_settings.py`; expected: each test fails because a shared file is missing
 
 ### Implementation for User Story 2
 
-- [ ] T029 [P] [US2] Add `nuget.config` with the content in [research.md](research.md), section 6
-- [ ] T030 [P] [US2] Add `Directory.Build.props` with the content in [research.md](research.md), section 6, with both properties for warnings and only in Release
-- [ ] T031 [P] [US2] Add `Directory.Packages.props` with only `ManagePackageVersionsCentrally`, and no package (FR-013, no package before a project uses it)
+- [x] T029 [P] [US2] Add `nuget.config` with the content in [research.md](research.md), section 6
+- [x] T030 [P] [US2] Add `Directory.Build.props` with the content in [research.md](research.md), section 6, with both properties for warnings and only in Release
+- [x] T031 [P] [US2] Add `Directory.Packages.props` with only `ManagePackageVersionsCentrally`, and no package (FR-013, no package before a project uses it)
 
 ### Checks for User Story 2
 
-- [ ] T032 [US2] Run `uvx --with-requirements tools/verify.py pytest -n auto tools/test_build_settings.py`; expected: all pass
-- [ ] T033 [US2] Make the temporary clone of part B outside the repository. Copy the files of this phase into it, because they are not committed yet. Set `AVALONIA_TELEMETRY_OPTOUT=1` before the first build, and call `get_avalonia_expert_rules` before writing the view
-- [ ] T034 [US2] Check `global.json`, `Directory.Build.props` and `Directory.Packages.props` in the temporary clone: run the command; expected: `10 passed, 0 failed, 0 not run`, with only package versions added to the shared files
-- [ ] T035 [US2] Check warnings in the temporary clone: the three rows of part B about the unused variable and the obsolete property; expected: `release build` fails each time and names the warning, and the debug build passes and shows it
-- [ ] T036 [US2] Check packages in the temporary clone: the rows of part B about a version in a project file, a security notice and `dotnet nuget list source`; expected: NU1008, NU1903, and only nuget.org
-- [ ] T037 [US2] Check the tests in the temporary clone: make one test fail, then undo it and remove both tests, and run the command each time; expected: `tests` fails both times. The failing test is not in the table of part B, so add a row for it in [quickstart.md](quickstart.md)
-- [ ] T038 [US2] Delete the temporary clone. Compare the results with [research.md](research.md), sections 6 and 11, and correct what differs; expected: these sections name everything that the temporary solution could not prove (FR-014, settings tried before use)
-- [ ] T039 [US2] Verify: part A, step 1, again, because this phase added builds to `script tests`; expected: as written there (SC-004, time of the command)
-- [ ] T040 [US2] Review: the `phase-reviewer` agent reviews the diff of this phase once; mark each finding confirmed or refuted with file and line, fix the confirmed ones, and verify again
-- [ ] T041 [US2] Commit: stage the files of this phase and `specs/001-project-setup/tasks.md` by explicit path and write the message with `good-commit:guard`; do not push
+- [x] T032 [US2] Run `uvx --with-requirements tools/verify.py pytest -n auto tools/test_build_settings.py`; expected: all pass
+- [x] T033 [US2] Make the temporary clone of part B outside the repository. Copy the files of this phase into it, because they are not committed yet. Set `AVALONIA_TELEMETRY_OPTOUT=1` before the first build, and call `get_avalonia_expert_rules` before writing the view
+- [x] T034 [US2] Check `global.json`, `Directory.Build.props` and `Directory.Packages.props` in the temporary clone: run the command; expected: `10 passed, 0 failed, 0 not run`, with only package versions added to the shared files
+- [x] T035 [US2] Check warnings in the temporary clone: the three rows of part B about the unused variable and the obsolete property; expected: `release build` fails each time and names the warning, and the debug build passes and shows it
+- [x] T036 [US2] Check packages in the temporary clone: the rows of part B about a version in a project file, a security notice and `dotnet nuget list source`; expected: NU1008, NU1903, and only nuget.org
+- [x] T037 [US2] Check the tests in the temporary clone: make one test fail, then undo it and remove both tests, and run the command each time; expected: `tests` fails both times. The failing test is not in the table of part B, so add a row for it in [quickstart.md](quickstart.md)
+- [x] T038 [US2] Delete the temporary clone. Compare the results with [research.md](research.md), sections 6 and 11, and correct what differs; expected: these sections name everything that the temporary solution could not prove (FR-014, settings tried before use)
+- [x] T039 [US2] Verify: part A, step 1, again, because this phase added builds to `script tests`; expected: as written there (SC-004, time of the command)
+- [x] T040 [US2] Review: the `phase-reviewer` agent reviews the diff of this phase once; mark each finding confirmed or refuted with file and line, fix the confirmed ones, and verify again
+- [x] T041 [US2] Commit: stage the files of this phase and `specs/001-project-setup/tasks.md` by explicit path and write the message with `good-commit:guard`; do not push
 
 **Checkpoint**: The first feature can add its projects without changing a shared setting
 

@@ -36,7 +36,7 @@ Use `.githooks` instead of `tools` for the tests of the Git hooks.
 A test of the application, once there is a test project. Give the full name with namespace and class:
 
 ```shell
-dotnet test --project tests/TenaraiShisho.Core.Tests --filter-method "TenaraiShisho.Core.Tests.PageTests.Reads_one_line"
+dotnet test --project tests/TenaraiShisho.Core.Tests --filter-method "TenaraiShisho.Core.Tests.PageTests.ReadsOneLine"
 ```
 
 `--filter-class` runs all tests of a class. `--filter` belongs to another test runner and does not work here.
