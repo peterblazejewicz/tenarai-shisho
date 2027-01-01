@@ -17,8 +17,12 @@ from itertools import islice
 from pathlib import Path
 
 PATTERNS = Path(__file__).with_name("leak-patterns.txt")
-# The tests hold an example of every pattern, so only the private list applies to them.
-TESTS = ".githooks/test_leak_scan.py"
+# These files hold examples that match the public patterns, so only the private list applies to them.
+EXAMPLES = {
+    ".githooks/test_leak_scan.py",
+    ".claude/skills/speckit-bug-assess/SKILL.md",
+    ".specify/extensions/bug/commands/speckit.bug.assess.md",
+}
 # Local files of tools. They hold private data and must not be added, not even with "git add -f".
 LOCAL_FILES = re.compile(
     r"(^|/)(\.remember|\.idea)/|(^|/)\.env$|(^|/)settings\.local\.json$|^\.specify/workflows/runs/"
@@ -156,7 +160,9 @@ class Scan:
                     hunks = [(1, content.decode("utf-16", "replace").encode())]
                     binary = False
             for first_line, data in hunks:
-                patterns = self.private if path == TESTS else self.public + self.private
+                patterns = (
+                    self.private if path in EXAMPLES else self.public + self.private
+                )
                 if binary:
                     # Random bytes match the short public patterns, so only the private list applies.
                     text, patterns = decode(data.replace(b"\0", b"")), self.private

@@ -166,6 +166,20 @@ def test_random_binary_passes(repo):
     assert result.returncode == 0, result.stderr
 
 
+@pytest.mark.parametrize(
+    "name",
+    [
+        ".claude/skills/speckit-bug-assess/SKILL.md",
+        ".specify/extensions/bug/commands/speckit.bug.assess.md",
+    ],
+)
+def test_speckit_file_with_address_examples(repo, name):
+    (repo.path / name).parent.mkdir(parents=True)
+    result = repo.commit("Refuse 192.168.0.0/16.\n", name)
+    assert result.returncode == 0, result.stderr
+    assert_blocked(repo.commit("on fakehost77\n", name), "private list")
+
+
 def test_file_name_is_blocked(repo):
     assert_blocked(
         repo.commit("at 192.168.7.9\n", "on-fakehost77.md"),
