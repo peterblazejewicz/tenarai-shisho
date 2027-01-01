@@ -15,7 +15,8 @@
     "addy-agent-skills": {
       "source": {
         "source": "github",
-        "repo": "addyosmani/agent-skills"
+        "repo": "addyosmani/agent-skills",
+        "ref": "0.6.17"
       }
     }
   },
@@ -43,6 +44,7 @@
       "Bash(git add . *)",
       "Bash(git commit -a*)",
       "Bash(git commit --all*)",
+      "Bash(git commit -n*)",
       "Bash(*--no-verify*)",
       "PowerShell(git push*)",
       "PowerShell(git add -A*)",
@@ -51,6 +53,7 @@
       "PowerShell(git add . *)",
       "PowerShell(git commit -a*)",
       "PowerShell(git commit --all*)",
+      "PowerShell(git commit -n*)",
       "PowerShell(*--no-verify*)",
       "Read(./.git/info/leak-denylist)"
     ]
