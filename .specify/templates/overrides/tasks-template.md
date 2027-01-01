@@ -9,7 +9,7 @@ description: "Task list template for feature implementation"
 
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: Tests are MANDATORY in every user story, also when the specification does not ask for them or the `speckit-tasks` skill calls them optional. They are written first and fail before the implementation.
+**Tests**: Tests are MANDATORY for source code, views, and results or metrics that can be counted, also when the specification does not ask for them or the `speckit-tasks` skill calls them optional. They are written first and fail before the implementation. Documents, configuration files, workflows and settings on GitHub get a check instead: one task for each check that the plan names, with its expected result.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story. Setup with Foundational, each user story, and Polish are the phases that stand alone: each ends with the tasks Verify, Review and Commit before the next one starts.
 
@@ -40,6 +40,11 @@ description: "Task list template for feature implementation"
   - Implemented independently
   - Tested independently
   - Delivered as an MVP increment
+
+  When a story delivers nothing that needs tests, replace its section "Tests for User Story N" with
+  "Checks for User Story N", placed after the implementation. Its tasks have this form:
+  - [ ] TXXX [USN] Check [file or setting]: [what to do]; expected: [result]
+  A story that delivers both has both sections.
 
   Keep the tasks Verify, Review and Commit at the end of each phase, with real task IDs.
 
@@ -154,7 +159,7 @@ Examples of foundational tasks (only what more than one story needs):
 
 ### Within Each User Story
 
-- Tests MUST be written and FAIL before implementation
+- Tests MUST be written and FAIL before implementation. Checks of documents, configuration files, workflows and settings come after it
 - Core before view models, view models before views
 - Verify, then Review, then Commit, before moving to the next story
 
