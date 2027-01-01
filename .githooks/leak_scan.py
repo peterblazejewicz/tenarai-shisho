@@ -23,7 +23,7 @@ TESTS = ".githooks/test_leak_scan.py"
 LOCAL_FILES = re.compile(
     r"(^|/)(\.remember|\.idea)/|(^|/)\.env$|(^|/)settings\.local\.json$|^\.specify/workflows/runs/"
 )
-PATCH = ["-p", "-U0", "--text", "--no-renames", "--no-color", "--no-ext-diff", "--no-textconv",
+PATCH = ["-p", "-U0", "--text", "--no-renames", "--no-color", "--no-ext-diff", "--no-textconv", "--full-index",
          "--diff-filter=ACMRT", "--src-prefix=a/", "--dst-prefix=b/"]  # fmt: skip
 
 
@@ -71,9 +71,22 @@ def load_private():
     return load(path, "value from the private list")
 
 
+def mail_of(ident):
+    return ident.partition("<")[2].partition(">")[0]
+
+
+def path_of(line):
+    """Read the path from a "diff --git a/x b/x" line. Both halves name the same file."""
+    names = line.removeprefix(b"diff --git ")
+    name = names[len(names) // 2 + 1 :]
+    if name.startswith(b'"'):  # Git quotes a name with a quote or a control character.
+        name = name[1:-1].decode("unicode_escape").encode("latin-1")
+    return decode(name[2:])
+
+
 def split_patch(patch):
-    """Yield (commit, path, [(first line, added bytes)]) for each file of a patch."""
-    commit, path, hunks, in_hunk = "", None, [], False
+    """Yield (commit, path, blob, [(first line, added bytes)]) for each file of a patch."""
+    commit, path, blob, hunks, in_hunk = "", None, None, [], False
     for line in patch.split(b"\n"):
         if in_hunk and line[:1] in (b"+", b"-", b"\\"):
             if line[:1] == b"+":
@@ -84,6 +97,8 @@ def split_patch(patch):
             in_hunk = True
             start = line.partition(b"+")[2].replace(b",", b" ").split()[0]
             hunks.append((int(start), []))
+        elif line.startswith(b"index "):
+            blob = decode(line.partition(b"..")[2].split()[0])
         elif line.startswith(b"diff --git ") or re.match(
             rb"[0-9a-f]{40,64}( |$)", line
         ):
@@ -91,15 +106,16 @@ def split_patch(patch):
                 yield (
                     commit,
                     path,
+                    blob,
                     [(first, b"\n".join(added)) for first, added in hunks],
                 )
             path, hunks = None, []
             if line.startswith(b"diff "):
-                path = decode(line).partition(" b/")[2].rstrip('"')
+                path = path_of(line)
             else:
                 commit = decode(line[:10]) + " "
     if path is not None:
-        yield commit, path, [(first, b"\n".join(added)) for first, added in hunks]
+        yield commit, path, blob, [(first, b"\n".join(added)) for first, added in hunks]
 
 
 class Scan:
@@ -125,7 +141,7 @@ class Scan:
                 self.findings.append(f"{label}{line and f':{line}'}: {title}")
 
     def patch(self, patch):
-        for commit, path, hunks in split_patch(patch):
+        for commit, path, blob, hunks in split_patch(patch):
             label = commit + self.hide(path)
             if LOCAL_FILES.search(path):
                 self.findings.append(
@@ -133,11 +149,15 @@ class Scan:
                 )
             self.text(f"{label} (file name)", path, self.public + self.private)
             binary = any(b"\0" in data for _, data in hunks)
+            if binary:
+                content = git("cat-file", "blob", blob)
+                if content[:2] in (b"\xff\xfe", b"\xfe\xff"):
+                    # A part of a UTF-16 file cannot be decoded alone, so check all of it.
+                    hunks = [(1, content.decode("utf-16", "replace").encode())]
+                    binary = False
             for first_line, data in hunks:
                 patterns = self.private if path == TESTS else self.public + self.private
-                if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
-                    text = data.decode("utf-16", "replace")
-                elif binary:
+                if binary:
                     # Random bytes match the short public patterns, so only the private list applies.
                     text, patterns = decode(data.replace(b"\0", b"")), self.private
                 else:
@@ -157,8 +177,8 @@ def pre_commit(scan):
         # Names are public in a commit. A mail address other than GitHub's no-reply one is not.
         scan.text(
             f"{who.lower()} of the commit",
-            decode(git("var", f"GIT_{who}_IDENT")),
-            scan.public,
+            mail_of(decode(git("var", f"GIT_{who}_IDENT"))),
+            scan.public + scan.private,
         )
     scan.patch(git("diff", "--cached", *PATCH))
 
@@ -186,7 +206,7 @@ def pre_push(scan, remote, *_):
             tagger, _, message = decode(git("cat-file", "tag", object_id)).partition(
                 "\n\n"
             )
-            scan.text(f"tagger of {shown}", tagger, scan.public)
+            scan.text(f"tagger of {shown}", mail_of(tagger), scan.public + scan.private)
             scan.text(f"message of {shown}", message, scan.public + scan.private)
     if not pushed:
         return
@@ -199,7 +219,9 @@ def pre_push(scan, remote, *_):
     )
     fields = decode(log).split("\0")
     for commit, mail, message in zip(fields[0::3], fields[1::3], fields[2::3]):
-        scan.text(f"{commit.strip()} author or committer", mail, scan.public)
+        scan.text(
+            f"{commit.strip()} author or committer", mail, scan.public + scan.private
+        )
         scan.text(
             f"{commit.strip()} message, line", message, scan.public + scan.private, 1
         )

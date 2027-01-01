@@ -146,6 +146,15 @@ def test_utf16_file_is_blocked(repo):
     )
 
 
+def test_later_line_of_utf16_file_is_blocked(repo):
+    first = "one\n" * 9
+    assert repo.commit(first.encode("utf-16"), "a.txt").returncode == 0
+    second = first + "at 192.168.7.9\non fakehost77\n"
+    assert_blocked(
+        repo.commit(second.encode("utf-16"), "a.txt"), "a.txt:10: ", "a.txt:11: "
+    )
+
+
 def test_private_value_in_binary_is_blocked(repo):
     assert_blocked(
         repo.commit(b"\x89PNG\0\0" + "fakehost77".encode("utf-16-le"), "a.png"), "a.png"
@@ -165,6 +174,19 @@ def test_file_name_is_blocked(repo):
     )
 
 
+@pytest.mark.parametrize(
+    "name", ['on "fakehost77".md', "on\tfakehost77.md", "か\tfakehost77"]
+)
+def test_quoted_file_name_is_blocked(repo, name):
+    # Windows cannot create these files, but Git can commit them.
+    blob = repo.git("hash-object", "-w", ".githooks/pre-commit").stdout
+    entry = f"100644,{blob.strip()},{name}"
+    repo.git(
+        "-c", "core.protectNTFS=false", "update-index", "--add", "--cacheinfo", entry
+    )
+    assert_blocked(repo.git("commit", "-m", "Add a file"), "***", "(file name)")
+
+
 def test_local_tool_file_is_blocked(repo):
     assert_blocked(repo.commit("{}", "settings.local.json"), "must not be tracked")
 
@@ -179,6 +201,12 @@ def test_private_mail_address_of_author_is_blocked(repo):
     assert_blocked(
         repo.commit(GIT_AUTHOR_EMAIL="alice@mail.test.pl"), "author of the commit"
     )
+
+
+def test_private_name_in_mail_address_is_blocked(repo):
+    mail = "me@fakehost77"
+    assert_blocked(repo.commit(GIT_AUTHOR_EMAIL=mail), "author of the commit")
+    assert_blocked(repo.commit(GIT_COMMITTER_EMAIL=mail), "committer of the commit")
 
 
 def test_missing_list_blocks(repo):
@@ -240,6 +268,7 @@ def test_push_finds_leak_in_history_that_a_later_commit_removed(remote):
     [
         ({"message": "Title\n\nRan on fakehost77"}, "message, line:3"),
         ({"GIT_COMMITTER_EMAIL": "alice@mail.test.pl"}, "author or committer"),
+        ({"GIT_COMMITTER_EMAIL": "me@fakehost77"}, "author or committer"),
     ],
 )
 def test_push_checks_message_and_addresses(remote, commit, expected):
@@ -254,3 +283,5 @@ def test_push_checks_branch_and_tag(remote):
     )
     remote.git("tag", "-a", "v1", "-m", "Built on fakehost77")
     assert_blocked(remote.git("push", "origin", "v1"), "message of refs/tags/v1")
+    remote.git("tag", "-a", "v2", "-m", "Two", GIT_COMMITTER_EMAIL="me@fakehost77")
+    assert_blocked(remote.git("push", "origin", "v2"), "tagger of refs/tags/v2")
