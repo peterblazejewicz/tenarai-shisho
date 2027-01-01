@@ -25,10 +25,12 @@ The form and the rules are in [record 1](adr/0001-short-decision-records.md).
 | .NET SDK, test runner | `global.json` | [2](adr/0002-dotnet-11.md), [5](adr/0005-xunit-v3.md) |
 | Target framework | `Directory.Build.props` | [2](adr/0002-dotnet-11.md) |
 | NuGet packages | `Directory.Packages.props` | [3](adr/0003-avalonia-and-communitytoolkit-mvvm.md), [5](adr/0005-xunit-v3.md) |
+| Tools that check the repository | the header of `tools/verify.py` | None |
+| GitHub Actions, and uv on GitHub | `.github/workflows/ci.yml` | [12](adr/0012-lockfile-for-github-actions.md) |
 | Node.js | `.nvmrc`, added when something first needs Node.js | None yet |
 | SpecKit | `.specify/init-options.json` | [10](adr/0010-speckit-with-project-templates.md) |
 
-Each file starts with the version that its record names. After that, the file is right and the record is history.
+Where a record names a version, the file starts with it. After that, the file is right and the record is history.
 
 ## Repository layout
 
@@ -54,7 +56,7 @@ tenarai-shisho/
   tools/                     Python scripts for building and checking
 ```
 
-[Record 4](adr/0004-desktop-first.md) says what belongs in each project under `src/`, and [record 13](adr/0013-boards-without-a-desktop.md) how the application runs on a board. A folder is created when it gets its first file.
+[Record 4](adr/0004-desktop-first.md) says what belongs in each project under `src/`, and [record 13](adr/0013-boards-without-a-desktop.md) how the application runs on a board. The solution, `src/` and `tests/` come with the first feature.
 
 ## Build configuration
 
@@ -63,15 +65,19 @@ tenarai-shisho/
   - [Avalonia](https://github.com/AvaloniaUI/Avalonia/blob/12.2.2/.editorconfig), rules that are useful for our project
   - [CommunityToolkit](https://github.com/CommunityToolkit/dotnet/blob/v8.4.2/.editorconfig), rules that are useful for our project
 - `.gitattributes` gives every clone LF line endings, also on Windows, whatever Git is set to there. Only `.bat` and `.cmd` files get CRLF.
-- `Directory.Build.props` sets `Nullable`, `ImplicitUsings`, `AnalysisLevel` `latest-recommended`, and a deterministic build. Warnings are errors in Release and in CI, so Hot Reload still works in Debug. This needs both `TreatWarningsAsErrors` and `MSBuildTreatWarningsAsErrors`, because the first one does not cover warnings from XAML.
-- `Core` and `App` set `IsAotCompatible` and list `browser`, `android` and `ios` as `SupportedPlatform`. [Record 4](adr/0004-desktop-first.md) says what these warnings find and what they miss.
-- Views use compiled bindings with `x:DataType`. View models use the CommunityToolkit.Mvvm source generators on partial properties.
-- One verification command, a Python script ([record 14](adr/0014-python-scripts-through-uv.md)), is the same on every computer and in CI. It runs the format check, the Release build, the tests and the licence check. Our Python scripts are checked with Ruff and ty. It also fails when the Git hooks are not enabled, when the two MCP files list different servers, when `.agents/skills.json` misses a `speckit-*` skill, or when a copied skill does not match its hash.
+- `Directory.Build.props` sets `Nullable`, `ImplicitUsings`, `AnalysisLevel` `latest-recommended`, and a deterministic build. Warnings are errors only in Release, so Hot Reload still works in Debug. This needs both `TreatWarningsAsErrors` and `MSBuildTreatWarningsAsErrors`, because the first one does not cover warnings from XAML.
+- `nuget.config` makes nuget.org the only source of packages, whatever other sources a computer has configured.
+- `Directory.Packages.props` holds the version of every package. A version in a project file is an error.
+- From the first feature on, `Core` and `App` set `IsAotCompatible` and list `browser`, `android` and `ios` as `SupportedPlatform`. [Record 4](adr/0004-desktop-first.md) says what these warnings find and what they miss.
+- From the first feature on, views use compiled bindings with `x:DataType`. View models use the CommunityToolkit.Mvvm source generators on partial properties.
+- One verification command, `uv run tools/verify.py` ([record 14](adr/0014-python-scripts-through-uv.md)), is the same on every computer and in CI. It checks:
+  - the application: format, Release build and tests. The build starts from scratch each time, because a second build of unchanged code does not repeat the warnings from XAML. These three checks are not run while there is neither a solution nor a project.
+  - the licence information of every file, with the REUSE tool
+  - our Python scripts in `tools/` and `.githooks/`: format and lint with Ruff, types with ty, and their tests with pytest
+  - the clone: the Git hooks are enabled
+  - the agent setup: the two MCP files list the same servers, `.agents/skills.json` lists every `speckit-*` skill, and each copied skill matches its hash
 
-Avalonia's build package collects usage data. To switch this off, set an environment variable once on each computer ([record 3](adr/0003-avalonia-and-communitytoolkit-mvvm.md) says when it has no effect):
-
-- Windows: run `setx AVALONIA_TELEMETRY_OPTOUT 1`, then open a new terminal.
-- Linux and macOS: add `export AVALONIA_TELEMETRY_OPTOUT=1` to the profile of your shell.
+Avalonia's build package collects usage data ([record 3](adr/0003-avalonia-and-communitytoolkit-mvvm.md)). Each computer switches this off once, as [CONTRIBUTING.md](../CONTRIBUTING.md#3-switch-off-usage-data) describes. CI switches it off itself.
 
 ## Agent setup
 
@@ -107,7 +113,7 @@ A skill is written in `.agents/skills/<name>/`. Its pass-through file `.claude/s
 | `dotnet`, `dotnet11`, `dotnet-test` | `dotnet/skills` | C#, .NET 11 APIs, tests |
 | `microsoft-docs` | `claude-plugins-official` | Looking up Microsoft documentation |
 
-`.claude/settings.json` names the marketplaces and enables the plugins. That does not install them: each clone needs `claude plugin install <name>@<marketplace> --scope project` once, unless the plugin is already installed for the user.
+`.claude/settings.json` names the marketplaces and enables the plugins. That does not install them: each clone does this once, with the commands in [CONTRIBUTING.md](../CONTRIBUTING.md#5-install-the-plugins-for-claude-code).
 
 Antigravity cannot read a project's plugin list or add third-party marketplaces. Its plugins are set up and tried when SpecKit moves there.
 
@@ -129,22 +135,17 @@ Antigravity cannot read a project's plugin list or add third-party marketplaces.
 
 ## Leak check in a new clone
 
-[Record 7](adr/0007-git-hooks-against-leaks.md) explains what the hooks check and what they cannot see. They need [uv](https://docs.astral.sh/uv/). Each clone needs this once:
-
-```shell
-git config core.hooksPath "$(git rev-parse --show-toplevel)/.githooks"
-```
-
-Then create the private list `.git/info/leak-denylist`. It has one Python regular expression per line, without regard to upper and lower case. Use `\b` around short names, or they match inside other words.
+[Record 7](adr/0007-git-hooks-against-leaks.md) explains what the hooks check and what they cannot see. Git does not enable them in a new clone. [CONTRIBUTING.md](../CONTRIBUTING.md#1-enable-the-git-hooks) gives the command for that, and describes the private list that each clone needs.
 
 ## GitHub
 
 ### Files
 
-- `workflows/ci.yml`: the verification command on Ubuntu (x64 and arm64) and Windows for each pull request, and on macOS for `main`. It has no path filters, sets `AVALONIA_TELEMETRY_OPTOUT=1`, and runs `gh actions-lock --verify`.
+- `workflows/ci.yml`: the verification command on Ubuntu (x64 and arm64) and Windows for each pull request, and on macOS for `main`. It has no path filters and sets `AVALONIA_TELEMETRY_OPTOUT=1`. A new checkout has no hooks enabled, so the workflow enables them first, with the same command as in `CONTRIBUTING.md`. A second job runs `gh actions-lock --verify`.
 - `workflows/actions.lock`: the lockfile of [record 12](adr/0012-lockfile-for-github-actions.md).
 - `dependabot.yml`: weekly and grouped, for `nuget`, `dotnet-sdk` and `github-actions`. New versions wait three days by default.
-- `ISSUE_TEMPLATE/*.yml`, `PULL_REQUEST_TEMPLATE.md`, `CODEOWNERS`.
+- `PULL_REQUEST_TEMPLATE.md`: asks for what `CONTRIBUTING.md` requires.
+- Not yet: issue forms (`ISSUE_TEMPLATE/*.yml`) come with the first version that people can use, and `CODEOWNERS` when a second maintainer joins.
 
 ### Settings
 
@@ -162,8 +163,8 @@ Already correct: secret scanning, push protection, and the read-only workflow to
 After the first push:
 
 - Push `main` first, so that it becomes the default branch.
-- After the first CI run, add the ruleset of [record 11](adr/0011-pull-requests-into-main.md) for `main`, with the pull request jobs of `ci.yml` as required checks. Also require linear history, and forbid force pushes and deletion. Put the repository administrator role on the bypass list, with the mode "For pull requests only".
-- Turn on code scanning with GitHub's default setup. It needs code to detect the languages.
+- After the checks of the first pull request have passed, add the ruleset of [record 11](adr/0011-pull-requests-into-main.md) for `main`, with the pull request jobs of `ci.yml` as required checks. A push to `main` runs the verification command only on macOS, so its jobs for the other platforms do not appear before that. Also require linear history, and forbid force pushes and deletion. Put the repository administrator role on the bypass list, with the mode "For pull requests only".
+- Turn on code scanning with GitHub's default setup as soon as `main` is pushed. It finds our Python scripts, and the workflow and C# once they are on `main`.
 
 Workflows never use `pull_request_target`. A job that needs more than read access asks for it itself.
 
@@ -176,7 +177,7 @@ A file is written as soon as its content is true, and not before. Visitors see w
 1. Apply the repository settings for "before the first push".
 2. Add `.githooks/`, `LICENSE`, `LICENSES/`, `THIRD-PARTY-NOTICES.md`, `REUSE.toml`, `.gitignore`, `.gitattributes`, `.editorconfig`, `AGENTS.md`, `docs/adr/`, a short `README.md` that says what the project is and that there is nothing to run yet, and this document. First commit, on `main`. The hooks are part of it, so that every later branch has them, and `.gitattributes` keeps their line endings as LF. Stage the four hook files with `git add --chmod=+x`, because Linux and macOS skip hooks that are not executable.
 3. Add the agent setup: `.mcp.json`, `.claude/`, `.agents/`, the SpecKit `bug` extension, the hooks and the template overrides. Check in a new session of each tool that the skills and servers are listed.
-4. Add `global.json`, the build files and the verification command. Add `CONTRIBUTING.md`, because the commands it describes now exist: setting up a clone, the hooks and the private list, the switch for Avalonia's usage data, the plugins, the verification command, and the titles of commits and pull requests.
+4. Add `global.json`, the build files and the verification command. Until step 7, its checks of the application are not run, because there is no solution. Add `CONTRIBUTING.md`, because the commands it describes now exist.
 5. Add `.github/` and `SECURITY.md`. After the first push, apply the remaining repository settings.
 6. Write the constitution with `/speckit-constitution`. Update it in the same way when the product is described in detail.
 7. Describe the product and run `/speckit-specify` for the first feature, which creates the solution and the first projects. It also adds to `README.md` how to build and start the application. Every later feature updates the documents whose content it changes; the tasks template has a step for that.

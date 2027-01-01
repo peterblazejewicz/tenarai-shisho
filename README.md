@@ -8,6 +8,8 @@ The project is just starting. There is no application to download, build or try 
 
 It will be built with [.NET](https://dotnet.microsoft.com/) and [Avalonia](https://avaloniaui.net/). The technical decisions so far, with their reasons, are in [docs/adr](docs/adr/).
 
+Ideas and problem reports are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to send them and how to set up the project. Please report a vulnerability privately, as [SECURITY.md](SECURITY.md) describes.
+
 ## Licence
 
 [Apache License 2.0](LICENSE)
