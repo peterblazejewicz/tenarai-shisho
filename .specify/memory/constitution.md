@@ -30,12 +30,19 @@ the plan, the tasks and the code.
 
 ### III. Tests First
 
-- Behaviour MUST be described by a failing test before it is implemented.
-- Every user story MUST have tests, also when the specification does not ask for them or a SpecKit
-  command calls them optional.
+- What a test can show MUST be described by a failing test before it is implemented. This means:
+  - source code: the application, libraries and our own scripts
+  - views: what they do, and how they look where a picture can be compared with an earlier one
+  - results and metrics that can be counted
+- A user story that delivers any of these MUST have tests for it, also when the specification does
+  not ask for them or a SpecKit command calls them optional.
+- Documents, configuration files, workflows and settings on GitHub do not need automated tests. The
+  plan MUST say how each one is checked instead, by a command or by hand, and what the expected
+  result is.
 - A test MUST NOT depend on real time, the network, or the order in which tests run.
 
-**Why:** a test that never failed has not shown that it can find the mistake.
+**Why:** a test that never failed has not shown that it can find the mistake. A test that looks for
+words in a document or a configuration file repeats its text and does not show that it works.
 
 ### IV. Separate Domain, UI and Platform
 
@@ -147,4 +154,4 @@ research and again after the design. A plan that cannot meet one says so under C
 with the reason and the simpler alternative that was rejected, and the repository owner decides. The
 review at the end of each phase compares the change with this document.
 
-**Version**: 1.0.0 | **Ratified**: 2027-01-01 | **Last Amended**: 2027-01-01
+**Version**: 1.1.0 | **Ratified**: 2027-01-01 | **Last Amended**: 2027-01-01
