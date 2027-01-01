@@ -11,13 +11,6 @@
         "source": "github",
         "repo": "dotnet/skills"
       }
-    },
-    "addy-agent-skills": {
-      "source": {
-        "source": "github",
-        "repo": "addyosmani/agent-skills",
-        "ref": "0.6.17"
-      }
     }
   },
   "enabledPlugins": {
@@ -27,7 +20,6 @@
     "dotnet@dotnet-agent-skills": true,
     "dotnet11@dotnet-agent-skills": true,
     "dotnet-test@dotnet-agent-skills": true,
-    "agent-skills@addy-agent-skills": true,
     "microsoft-docs@claude-plugins-official": true
   },
   "enabledMcpjsonServers": [

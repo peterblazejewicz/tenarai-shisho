@@ -33,7 +33,7 @@ hooks:
     description: Guard against over-engineering
   after_implement:
   - extension: project
-    command: agent-skills:code-review-and-quality
+    command: code-review-and-quality
     enabled: true
     optional: false
     prompt: Review the whole change (main...HEAD); mark each finding confirmed or refuted, with file and line, before acting on it
@@ -72,7 +72,7 @@ hooks:
     description: Guard against over-engineering
   after_bug_fix:
   - extension: project
-    command: agent-skills:code-review-and-quality
+    command: code-review-and-quality
     enabled: true
     optional: false
     prompt: Review the bug fix, with its uncommitted changes; mark each finding confirmed or refuted, with file and line, before acting on it

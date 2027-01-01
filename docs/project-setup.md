@@ -67,7 +67,7 @@ tenarai-shisho/
 - `Directory.Build.props` sets `Nullable`, `ImplicitUsings`, `AnalysisLevel` `latest-recommended`, and a deterministic build. Warnings are errors in Release and in CI, so Hot Reload still works in Debug. This needs both `TreatWarningsAsErrors` and `MSBuildTreatWarningsAsErrors`, because the first one does not cover warnings from XAML.
 - `Core` and `App` set `IsAotCompatible` and list `browser`, `android` and `ios` as `SupportedPlatform`. [Record 4](adr/0004-desktop-first.md) says what these warnings find and what they miss.
 - Views use compiled bindings with `x:DataType`. View models use the CommunityToolkit.Mvvm source generators on partial properties.
-- One verification command, the same on every computer and in CI, runs the format check, the Release build, the tests and the licence check. It also fails when the Git hooks are not enabled, when the two MCP files list different servers, or when `.agents/skills.json` misses a `speckit-*` skill.
+- One verification command, the same on every computer and in CI, runs the format check, the Release build, the tests and the licence check. It also fails when the Git hooks are not enabled, when the two MCP files list different servers, when `.agents/skills.json` misses a `speckit-*` skill, or when a copied skill does not match its hash.
 
 Avalonia's build package collects usage data. To switch this off, set an environment variable once on each computer ([record 3](adr/0003-avalonia-and-communitytoolkit-mvvm.md) says when it has no effect):
 
@@ -96,6 +96,9 @@ A skill is written in `.agents/skills/<name>/`. Its pass-through file `.claude/s
 |---|---|
 | `spec-fact-check` | Checks a SpecKit draft once, in a fresh context, against the documents above it and the official documentation |
 | `build-and-test` | The verification command and how to run single tests |
+| `code-review-and-quality` | The required code review. An unchanged copy from [agent-skills](https://github.com/addyosmani/agent-skills), without the two checklists for web applications that it links to |
+
+`.agents/vendored-skills.json` lists each copied skill with its source, tag, commit, licence and a SHA-256 hash for each file. The paths are the same as in the source. To update a copy, take the files from a newer tag, read what changed, and write the new tag, commit and hashes.
 
 ### Plugins
 
@@ -103,7 +106,6 @@ A skill is written in `.agents/skills/<name>/`. Its pass-through file `.claude/s
 |---|---|---|
 | `cupid`, `good-commit`, `good-readme` | `peterblazejewicz/blazejewicz-plugins` | Simple code, readable commits, readable documents |
 | `dotnet`, `dotnet11`, `dotnet-test` | `dotnet/skills` | C#, .NET 11 APIs, tests |
-| `agent-skills` | `addyosmani/agent-skills` | Code review, test-driven development |
 | `microsoft-docs` | `claude-plugins-official` | Looking up Microsoft documentation |
 
 `.claude/settings.json` names the marketplaces and enables the plugins. That does not install them: each clone needs `claude plugin install <name>@<marketplace> --scope project` once, unless the plugin is already installed for the user.

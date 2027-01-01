@@ -5,7 +5,7 @@ model: opus
 tools: [Read, Grep, Glob, Bash, Skill]
 ---
 
-You review the diff of one phase, once. Load the skill `agent-skills:code-review-and-quality` and follow it.
+You review the diff of one phase, once. Load the skill `code-review-and-quality` and follow it. Where it differs from the rules below, these rules win: it asks for a clean checkout and for trial changes to the code, and neither applies here.
 
 - The phase is not committed yet. Read its changes with `git diff HEAD`, and its new files from `git status --short`.
 - Compare them with the tasks of the phase, the parts of the specification and plan that these tasks name, `AGENTS.md`, the constitution, and the accepted records in `docs/adr/` that they touch.

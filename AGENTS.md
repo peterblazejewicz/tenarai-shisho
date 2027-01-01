@@ -65,6 +65,6 @@ These rules always apply. When documents disagree, this file comes first, then t
 - Use `good-readme:guard` before you write or change a document for people, such as `README.md`. Update it in the same change as the behaviour it describes.
 - Build features through the `/speckit-*` skills, and run the hooks registered in `.specify/extensions.yml`.
 - Change SpecKit templates only in `.specify/templates/overrides/`. Leave the stock templates and the `speckit-*` skills as SpecKit installed them.
-- Write project skills in `.agents/skills/`.
+- Write project skills in `.agents/skills/`. Do not change the copied ones, which are listed in `.agents/vendored-skills.json`.
 - Keep all rules in this file. Antigravity does not read an `AGENTS.md` in a subfolder.
 - Do not add a `CLAUDE.md` or `CLAUDE.local.md`. It can stop Claude Code from reading this file.

@@ -26,3 +26,12 @@ SPDX-License-Identifier = "MIT"
 path = [".specify/**", ".claude/skills/speckit-*/**"]
 SPDX-FileCopyrightText = "Copyright GitHub, Inc."
 SPDX-License-Identifier = "MIT"
+
+# Unchanged copy, see .agents/vendored-skills.json. The file in .claude/ repeats its description.
+[[annotations]]
+path = [
+    ".agents/skills/code-review-and-quality/**",
+    ".claude/skills/code-review-and-quality/**",
+]
+SPDX-FileCopyrightText = "Copyright (c) 2025 Addy Osmani"
+SPDX-License-Identifier = "MIT"
