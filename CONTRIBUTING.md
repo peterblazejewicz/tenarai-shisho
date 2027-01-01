@@ -10,14 +10,14 @@ Tenarai Shisho, an offline coach for Japanese handwriting, is just starting. The
 
 Pull requests from other people are not accepted until there is a first version. Until then, GitHub lets only collaborators open one. If you want to change something, please open an issue and describe it.
 
-The rest of this page is for collaborators, and for anyone who wants to run the checks in a clone.
+The rest of this page is for collaborators, and for anyone who wants to run the checks in a clone. If you only want to run the checks, install the tools, run the first command of step 1, and go to step 4.
 
 ## Set up a clone
 
 You need:
 
 - [Git](https://git-scm.com/)
-- [uv](https://docs.astral.sh/uv/getting-started/installation/), which runs our Python scripts. It downloads Python and the tools they need.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.11.19 or newer, which runs our Python scripts. It downloads Python and the tools they need. An older uv may not know the Python version we use.
 - [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), in the version that [global.json](global.json) names or a newer 11.0 version
 
 Clone the repository, and run the commands below in its folder.
@@ -75,7 +75,7 @@ The first run downloads the tools. The last line has to say `0 failed`. Three ch
 
 Skip this step if you do not use [Claude Code](https://code.claude.com/docs). The rules for coding agents are in [AGENTS.md](AGENTS.md), and the plugins help an agent to follow them.
 
-Start `claude` once in the folder and confirm that you trust it. This tells Claude Code where the plugins come from. Leave it with `/exit`, and run:
+Start `claude` once in the folder and confirm that you trust it. This tells Claude Code where the plugins come from, and lets it use the three documentation servers in [.mcp.json](.mcp.json). Leave Claude Code with `/exit`, and run:
 
 ```shell
 claude plugin install cupid@blazejewicz --scope project
@@ -98,4 +98,4 @@ Antigravity, another coding agent, reads the same rules, but its plugins are not
    - The scope is optional and names a part of the project, such as `core` or `app`.
    - A breaking change gets a `!` before the colon.
 4. In the pull request, say what changes and why, and which checks were not run.
-5. Read your text and look at your pictures before you send them. The hooks see neither what you type on GitHub nor what a picture shows.
+5. Check your text and pictures for private details before you send them. The hooks see neither what you type on GitHub nor what a picture shows.
