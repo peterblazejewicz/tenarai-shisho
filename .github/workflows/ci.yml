@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  AVALONIA_TELEMETRY_OPTOUT: "1"
+  # Fail when tools/verify.py.lock does not match the script, instead of updating it here.
+  UV_LOCKED: "1"
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        # The rule for main requires these jobs by name, and the name contains the label.
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-26.04", "ubuntu-26.04-arm", "windows-2025"]' || '["macos-26"]') }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Install uv
+        run: pipx install uv==0.14.0
+      - name: Enable the Git hooks
+        run: git config core.hooksPath "$(git rev-parse --show-toplevel)/.githooks"
+      - name: Verify
+        run: uv run tools/verify.py
+
+  lockfile:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1

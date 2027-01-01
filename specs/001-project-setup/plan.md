@@ -126,7 +126,7 @@ docs/project-setup.md          # changed: see below
 ### The workflow
 
 - It starts for every pull request, without a filter on paths, and for each push to `main`.
-- It has `contents: read` and nothing else, and sets `AVALONIA_TELEMETRY_OPTOUT=1` for all jobs.
+- It has `contents: read` and nothing else, and sets `AVALONIA_TELEMETRY_OPTOUT=1` for all jobs. It also sets `UV_LOCKED=1`, so that an outdated `tools/verify.py.lock` fails instead of being updated on the runner.
 - The job `verify` gets the files, the SDK and uv, enables the hooks with the line from `CONTRIBUTING.md`, and runs the command. One failed platform does not stop the others.
 - The job `lockfile` fails when an action is missing from the lockfile.
 
@@ -142,8 +142,8 @@ docs/project-setup.md          # changed: see below
 | Phase | Content | Can be proved before the push |
 |---|---|---|
 | Setup and Foundational | `global.json`, because the tests of the command and User Story 2 both need it | Yes |
-| User Story 1, the command | `tools/`, the skill, `AGENTS.md`, `THIRD-PARTY-NOTICES.md` | Yes, on Windows |
-| User Story 2, build settings | `tools/test_build_settings.py`, `nuget.config`, `Directory.Build.props`, `Directory.Packages.props`, and the temporary solution | Yes, on Windows |
+| User Story 1, the command | `tools/`, the skill, `AGENTS.md`, `THIRD-PARTY-NOTICES.md` | Yes, on Windows and Linux x64 |
+| User Story 2, build settings | `tools/test_build_settings.py`, `nuget.config`, `Directory.Build.props`, `Directory.Packages.props`, and the temporary solution | Yes, on Windows and Linux x64 |
 | User Story 3, contributor guide | `CONTRIBUTING.md`, the pull request template | Yes, except that GitHub uses the template |
 | User Story 4, checks on GitHub | `ci.yml`, `actions.lock`, `dependabot.yml` | Only the lockfile |
 | User Story 5, security and settings | `SECURITY.md`, and a comparison of the settings | `SECURITY.md`. The settings before the first push were read from GitHub on 2027-01-01, and all match |

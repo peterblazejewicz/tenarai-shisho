@@ -163,20 +163,20 @@ description: "Task list for the project setup before the first application code"
 
 ### Implementation for User Story 4
 
-- [ ] T051 [US4] Ask the owner whether the extension for `.github/workflows/actions.lock` may be installed, because it changes the computer and not the repository. Then run `gh extension install github/gh-actions-lock --pin v0.5.1`
-- [ ] T052 [US4] Write `.github/workflows/ci.yml` as in "The workflow" in [plan.md](plan.md), with the runner labels, the versions of the actions and the installation of uv in [research.md](research.md), section 9. The hooks are enabled with the line from `CONTRIBUTING.md`
-- [ ] T053 [P] [US4] Write `.github/dependabot.yml` with the content in [research.md](research.md), section 10
-- [ ] T054 [P] [US4] Add a row for each of the three actions in New Dependencies in [plan.md](plan.md) to the second table in `THIRD-PARTY-NOTICES.md`
-- [ ] T055 [US4] Write `.github/workflows/actions.lock` with `gh actions-lock` (depends on T051 and T052). Read what it changed in `ci.yml`, and do not edit the lockfile by hand
+- [x] T051 [US4] Ask the owner whether the extension for `.github/workflows/actions.lock` may be installed, because it changes the computer and not the repository. Then run `gh extension install github/gh-actions-lock --pin v0.5.1`
+- [x] T052 [US4] Write `.github/workflows/ci.yml` as in "The workflow" in [plan.md](plan.md), with the runner labels, the versions of the actions and the installation of uv in [research.md](research.md), section 9. The hooks are enabled with the line from `CONTRIBUTING.md`
+- [x] T053 [P] [US4] Write `.github/dependabot.yml` with the content in [research.md](research.md), section 10
+- [x] T054 [P] [US4] Add a row for each of the three actions in New Dependencies in [plan.md](plan.md) to the second table in `THIRD-PARTY-NOTICES.md`
+- [x] T055 [US4] Write `.github/workflows/actions.lock` with `gh actions-lock` (depends on T051 and T052). Read what it changed in `ci.yml`, and do not edit the lockfile by hand
 
 ### Checks for User Story 4
 
-- [ ] T056 [US4] Check `.github/workflows/actions.lock`: the lockfile step of part D before the push; expected: `gh actions-lock --verify` ends with exit code 0, and with exit code 1 after the version of one action in `ci.yml` was changed. Undo the change
-- [ ] T057 [US4] Check `.github/workflows/ci.yml` by reading it against FR-019 to FR-021 (platforms, hooks and usage data, actions and access); expected: no filter on paths, three platforms for pull requests and macOS for `main`, `contents: read` and nothing more, only actions by GitHub, no `pull_request_target`, and no secret
-- [ ] T058 [US4] Check `.github/dependabot.yml` against [record 5](../../docs/adr/0005-xunit-v3.md) and the options reference; expected: three kinds of updates, weekly, each in one group, titles in the form that `AGENTS.md` asks for, and no major update of `xunit.v3*`
-- [ ] T059 [US4] Verify: run `uv run tools/verify.py`; no check fails
-- [ ] T060 [US4] Review: the `phase-reviewer` agent reviews the diff of this phase once; mark each finding confirmed or refuted with file and line, fix the confirmed ones, and verify again
-- [ ] T061 [US4] Commit: stage the files of this phase and `specs/001-project-setup/tasks.md` by explicit path and write the message with `good-commit:guard`; do not push
+- [x] T056 [US4] Check `.github/workflows/actions.lock`: the lockfile step of part D before the push; expected: `gh actions-lock --verify` ends with exit code 0, and with exit code 1 after the version of one action in `ci.yml` was changed. Undo the change
+- [x] T057 [US4] Check `.github/workflows/ci.yml` by reading it against FR-019 to FR-021 (platforms, hooks and usage data, actions and access); expected: no filter on paths, three platforms for pull requests and macOS for `main`, `contents: read` and nothing more, only actions by GitHub, no `pull_request_target`, and no secret
+- [x] T058 [US4] Check `.github/dependabot.yml` against [record 5](../../docs/adr/0005-xunit-v3.md) and the options reference; expected: three kinds of updates, weekly, each in one group, titles in the form that `AGENTS.md` asks for, and no major update of `xunit.v3*`
+- [x] T059 [US4] Verify: run `uv run tools/verify.py`; no check fails
+- [x] T060 [US4] Review: the `phase-reviewer` agent reviews the diff of this phase once; mark each finding confirmed or refuted with file and line, fix the confirmed ones, and verify again
+- [x] T061 [US4] Commit: stage the files of this phase and `specs/001-project-setup/tasks.md` by explicit path and write the message with `good-commit:guard`; do not push
 
 **Checkpoint**: The workflow is ready. Whether it works on GitHub stays open until the push
 
