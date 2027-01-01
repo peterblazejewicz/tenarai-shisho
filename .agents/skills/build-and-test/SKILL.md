@@ -28,7 +28,7 @@ The release build treats warnings as errors and starts from scratch each time. U
 A test of our scripts, by a part of its name:
 
 ```shell
-uvx --with-requirements tools/verify.py pytest tools -k test_format_mistake
+uvx --python 3.14 --with-requirements tools/verify.py pytest tools -k test_format_mistake
 ```
 
 Use `.githooks` instead of `tools` for the tests of the Git hooks.

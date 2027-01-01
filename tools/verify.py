@@ -23,6 +23,7 @@ import sys
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = [".githooks", "tools"]
@@ -110,7 +111,10 @@ def script_quality(root):
 
 
 def script_tests(root):
-    return outcome(run(root, "pytest", "-n", "auto", *SCRIPTS, start=PYTHON_TOOL))
+    """By default all pytest runs share a folder. On Windows, cleaning it up can then fail."""
+    with TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        pytest = ["pytest", "-n", "auto", f"--basetemp={folder}/pytest"]
+        return outcome(run(root, *pytest, *SCRIPTS, start=PYTHON_TOOL))
 
 
 def git_hooks(root):
