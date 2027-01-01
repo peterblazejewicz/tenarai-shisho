@@ -221,19 +221,19 @@ description: "Task list for the project setup before the first application code"
 
 ## Open after the last phase
 
-These parts can be tried only after the owner has pushed. They have no task here, because agents do not push and do not change settings. They count as open, not as done. The steps are in part D, "From the push on", and [research.md](research.md), section 11, lists what each one shows.
+These parts can be tried only after the owner has pushed. They have no task here, because agents do not push and do not change settings. The last column says what happened on 2027-01-01. The steps are in part D, "From the push on", and [research.md](research.md), section 11, has the details.
 
-| What | Requirement | Who | Part D |
-|---|---|---|---|
-| Push `main`, then this branch, and open the first pull request: four results | FR-019, FR-020, FR-021, SC-003, SC-007 | Owner | Step 1 |
-| Add the rule for `main`, and see a direct push refused | FR-024 | Owner | Step 2 |
-| A deliberate mistake fails on all three platforms | User Story 4, scenario 2 | Agent prepares the commits, owner pushes | Step 3 |
-| The command runs on macOS after the merge | FR-019, SC-003 | Owner merges, agent reads the run | Step 4 |
-| A new pull request opens with the template | User Story 3, scenario 5 | Owner | Step 4 |
-| A visitor can open a private report | User Story 5, scenario 1 | Owner | Step 5 |
-| Turn on code scanning, and see the first scan end without an error | SC-008 | Owner | Step 2 |
-| Compare the settings for "after the first push" with the document | SC-008 | Agent reads, owner applies | Step 2 |
-| The weekly updates run without an error | FR-022 | Agent reads the log | Step 6 |
+| What | Requirement | Who | Part D | Result |
+|---|---|---|---|---|
+| Push `main`, then this branch, and open the first pull request: four results | FR-019, FR-020, FR-021, SC-003, SC-007 | Owner | Step 1 | Done, all four passed |
+| Add the rule for `main`, and see a direct push refused | FR-024 | Owner | Step 2 | Done, refused |
+| A deliberate mistake fails on all three platforms | User Story 4, scenario 2 | Agent prepares the commits, owner pushes | Step 3 | Done in a pull request of its own, closed without merging |
+| The command runs on macOS after the merge | FR-019, SC-003 | Owner merges, agent reads the run | Step 4 | Done, passed |
+| A new pull request opens with the template | User Story 3, scenario 5 | Owner | Step 4 | Open until the next pull request |
+| A visitor can open a private report | User Story 5, scenario 1 | Owner | Step 5 | Done, the page offers it to visitors. No report was sent |
+| Turn on code scanning, and see the first scan end without an error | SC-008 | Owner | Step 2 | Done, no alerts |
+| Compare the settings for "after the first push" with the document | SC-008 | Agent reads, owner applies | Step 2 | Done, no difference |
+| The weekly updates run without an error | FR-022 | Agent reads the log | Step 6 | No error in the first runs. Open: a pull request for a newer version |
 
 ---
 
