@@ -1,6 +1,6 @@
 """Builds a small library with the shared build files of this repository.
 
-Run with: uvx --with-requirements tools/verify.py pytest -n auto tools
+Run with: uvx --python 3.14 --with-requirements tools/verify.py pytest -n auto tools
 """
 
 import os

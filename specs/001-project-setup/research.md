@@ -83,7 +83,7 @@ Checked 2027-01-01. "Tested" means in scratch folders on Windows with SDK 11.0.1
 - **Decision:** `tools/test_verify.py` builds a small repository in a temporary folder for each case and calls the check for it. The .NET cases use a small library without packages.
 - **Rationale:** principle III of the constitution forbids tests that need a network. Tested: with an address that does not answer as the only package source, the library still builds and the format check runs. A solution whose tests pass needs packages, so that case is in [quickstart.md](quickstart.md) and not in the tests.
 - `tools/test_build_settings.py` does the same for the shared build files. Tested without a network: a code warning failed two release builds in a row and no debug build, and a version in the project file failed with NU1008.
-- The tests run alone with `uvx --with-requirements tools/verify.py pytest -n auto tools`. uv reads the tools from the header of the script. Tested: Ruff, ty and the REUSE tool were found. This call does not use the lockfile, so only the tools themselves have fixed versions.
+- The tests run alone with `uvx --python 3.14 --with-requirements tools/verify.py pytest -n auto tools`. uv reads the tools from the header of the script, but not the Python version, so the call names it. Tested: Ruff, ty and the REUSE tool were found. This call does not use the lockfile, so only the tools themselves have fixed versions.
 - When uv cannot download a tool, it ends with an error before the script starts, so the tests do not cover this. Tested once by hand, offline and with an empty cache.
 - Output is read as UTF-8 and printed without failing on a console that cannot show Japanese.
 

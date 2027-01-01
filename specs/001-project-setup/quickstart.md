@@ -7,7 +7,7 @@ Run these after the implementation. What the command prints is described in [con
 ## A. The command (User Story 1)
 
 1. Run `uv run tools/verify.py` twice. Expected: `7 passed, 0 failed, 3 not run` and exit code 0 both times. The second run, with the tools already downloaded, takes less than one minute.
-2. Run the tests alone: `uvx --with-requirements tools/verify.py pytest -n auto tools`. Expected: they pass. There is at least one test with a deliberate mistake for each of the ten checks.
+2. Run the tests alone: `uvx --python 3.14 --with-requirements tools/verify.py pytest -n auto tools`. Expected: they pass. There is at least one test with a deliberate mistake for each of the ten checks.
 3. Turn the hooks off with `git config --unset core.hooksPath` and run the command again. Expected: only `Git hooks` fails, exit code 1. Turn them on again with the line that the report shows.
 4. In a new agent session, ask how to verify a change. Expected: it names the command, from `AGENTS.md` or the skill `build-and-test`.
 

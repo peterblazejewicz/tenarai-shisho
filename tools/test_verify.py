@@ -1,6 +1,6 @@
 """Runs the verification command, or one of its checks, in small throwaway repositories.
 
-Run with: uvx --with-requirements tools/verify.py pytest -n auto tools
+Run with: uvx --python 3.14 --with-requirements tools/verify.py pytest -n auto tools
 """
 
 import json
@@ -8,6 +8,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from hashlib import sha256
 from pathlib import Path
 
@@ -132,6 +133,7 @@ def run_command(repo, **env):
         env=os.environ | env,
         capture_output=True,
         encoding="utf-8",
+        errors="backslashreplace",
         check=False,
     )
 
@@ -290,6 +292,10 @@ def test_file_without_licence(repo):
 
 
 SCRIPT_MISTAKES = "import os\n\nvalue: int = 'one'\n"
+FOLDER_TEST = """def test_folder(tmp_path):
+    with open("folders.txt", "a", encoding="utf-8") as file:
+        file.write(f"{tmp_path}\\n")
+"""
 FAILING_TEST = "def test_wrong():\n    assert 1 == 2\n"
 
 
@@ -308,6 +314,30 @@ def test_script_with_mistakes(repo, folder):
 def test_failing_script_test(repo, folder):
     write(repo, f"{folder}/test_wrong.py", FAILING_TEST)
     assert_failed(verify.script_tests(repo), "test_wrong")
+
+
+def test_script_tests_do_not_share_their_temporary_folder(repo):
+    write(repo, "tools/test_folder.py", FOLDER_TEST)
+    assert verify.script_tests(repo) == PASSED
+    assert verify.script_tests(repo) == PASSED
+    first, second = (repo / "folders.txt").read_text(encoding="utf-8").splitlines()
+    assert first != second
+    assert "pytest-of-" not in first
+
+
+def test_file_in_use_after_the_script_tests(repo, tmp_path, monkeypatch):
+    """A build server can keep running after a test. Windows does not delete its files."""
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
+    used = []
+
+    def run(root, *command, start):
+        folder = next(tmp_path.glob("tmp*"))
+        used.append((folder / "used.txt").open("w"))
+        return []
+
+    monkeypatch.setattr(verify, "run", run)
+    assert verify.script_tests(repo) == PASSED
+    used[0].close()
 
 
 def test_speckit_scripts_are_left_out(repo):
